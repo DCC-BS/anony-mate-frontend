@@ -7,7 +7,7 @@ import { mockApi, PDF_ANNOTATIONS, waitForHydration } from "./mocks";
 // it through jbig2.wasm, which the worker loads from /pdfjs — the exact path
 // the production CORS fix covers.
 const CCITT_SCAN_PDF = readFileSync(
-    join(__dirname, "./fixtures/scan-ccitt.pdf"),
+    join(import.meta.dirname, "./fixtures/scan-ccitt.pdf"),
 );
 
 /** Canvas pixels, sampled so the scan's bars show up where they must. */
