@@ -57,7 +57,9 @@ export const PDF_ANNOTATIONS = {
 };
 
 /** A one-page PDF with nothing on it, for the viewer and for the export. */
-export const BLANK_PDF = readFileSync(join(import.meta.dirname, "./fixtures/blank.pdf"));
+export const BLANK_PDF = readFileSync(
+    join(import.meta.dirname, "./fixtures/blank.pdf"),
+);
 
 /** What the API sends back for the reviewed marks: the PDF itself. */
 export const ANNOTATED_PDF = BLANK_PDF;
