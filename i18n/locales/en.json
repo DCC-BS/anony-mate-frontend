@@ -123,7 +123,22 @@
             "redactingProgress": "Detecting ({percent}%)"
         },
         "search": "Search documents…",
-        "noMatches": "No matches."
+        "noMatches": "No matches.",
+        "retention": {
+            "title": "Stored locally",
+            "description": "Your documents are kept in this browser only. AnonyMate deletes a document automatically once it has not been edited for {days} days.",
+            "expires": "Deleted today | Deleted tomorrow | Deleted in {n} days",
+            "hint": "Documents are deleted from this browser {days} days after their last edit."
+        },
+        "batch": {
+            "selectAll": "Select all PDFs",
+            "select": "Select {name}",
+            "selected": "{count} selected",
+            "download": "Download PDF | Download PDFs",
+            "clear": "Clear selection",
+            "done": "PDF downloaded | {count} PDFs downloaded",
+            "partlyFailed": "{count} PDF could not be created | {count} PDFs could not be created"
+        }
     },
     "new": {
         "title": "New anonymisation",

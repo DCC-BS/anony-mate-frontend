@@ -191,9 +191,8 @@ export function getDocumentService() {
      * @returns How many documents were removed.
      */
     async function cleanupOldDocuments(): Promise<number> {
-        const retentionDays = useRuntimeConfig().public.documentRetentionDays;
-        const threshold = new Date(
-            Date.now() - retentionDays * 24 * 60 * 60 * 1000,
+        const threshold = retentionThreshold(
+            useRuntimeConfig().public.documentRetentionDays,
         );
         const stale = await db.documents
             .where("updatedAt")

@@ -7,19 +7,47 @@ const props = defineProps<{
     scanProgress: Record<string, number | null>;
 }>();
 const emit = defineEmits<{ retry: [id: string]; remove: [id: string] }>();
+/** Ids of the documents ticked for a batch download. */
+const selected = defineModel<string[]>("selected", { default: () => [] });
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { documentGroupName } = useGroupName();
 const { entityName } = useEntityName();
 const NuxtLink = resolveComponent("NuxtLink");
+const { daysLeft, expiresSoon, retentionDays } = useDocumentRetention();
+
+/** The listed documents that can be ticked: those with a PDF to hand out. */
+const selectable = computed(() =>
+    props.documents.filter(isDownloadablePdf).map((document) => document.id)
+);
+
+/** Header box: ticked when every selectable row is, half when some are. */
+const allSelected = computed<boolean | "indeterminate">(() => {
+    const count = selectable.value.filter((id) => selected.value.includes(id)).length;
+    if (count === 0) {
+        return false;
+    }
+    return count === selectable.value.length ? true : "indeterminate";
+});
+
+function selectAll(value: boolean | "indeterminate"): void {
+    selected.value = value === true ? [...selectable.value] : [];
+}
+
+function select(id: string, value: boolean | "indeterminate"): void {
+    selected.value =
+        value === true
+            ? [...new Set([...selected.value, id])]
+            : selected.value.filter((entry) => entry !== id);
+}
 
 // Status is shown at every width, so the narrow layout needs a column for it
 // too: with only name and actions, the header's status label would sit over
 // the buttons. The output, the detection group and the count stay hidden
 // below `lg`.
 const rowGrid =
-    "grid grid-cols-[minmax(0,1fr)_auto_124px] items-center gap-3 lg:grid-cols-[minmax(0,1fr)_150px_minmax(0,110px)_minmax(0,150px)_90px_124px]";
+    "grid grid-cols-[20px_minmax(0,1fr)_auto_124px] items-center gap-3 lg:grid-cols-[20px_minmax(0,1fr)_150px_minmax(0,110px)_minmax(0,150px)_90px_124px]";
 
 /**
  * What the document is worked for: the original as a PDF, its marks
@@ -68,6 +96,14 @@ function downloadMarked(document: StoredDocument): void {
             class="border-b border-default bg-muted px-5 py-2.5 text-meta font-medium uppercase tracking-wider text-dimmed"
             :class="rowGrid"
         >
+            <div class="flex">
+                <UCheckbox
+                    v-if="selectable.length > 0"
+                    :model-value="allSelected"
+                    :aria-label="t('documents.batch.selectAll')"
+                    @update:model-value="selectAll"
+                />
+            </div>
             <div>{{ t("documents.table.document") }}</div>
             <div>{{ t("documents.table.status") }}</div>
             <div class="hidden lg:block">{{ t("documents.table.output") }}</div>
@@ -84,6 +120,17 @@ function downloadMarked(document: StoredDocument): void {
             class="border-b border-default px-5 py-3 text-sm transition-colors last:border-b-0 hover:bg-muted"
             :class="rowGrid"
         >
+            <div class="flex">
+                <!-- The row is a link: the click on the box must not open it. -->
+                <UCheckbox
+                    v-if="isDownloadablePdf(document)"
+                    :model-value="selected.includes(document.id)"
+                    :aria-label="t('documents.batch.select', { name: document.name })"
+                    @click.stop.prevent
+                    @update:model-value="(value) => select(document.id, value)"
+                />
+            </div>
+
             <div class="flex min-w-0 items-center gap-3">
                 <span
                     class="grid size-7.5 flex-none place-items-center rounded-lg bg-(--ui-primary-soft) text-(--ui-primary-strong)"
@@ -102,6 +149,14 @@ function downloadMarked(document: StoredDocument): void {
                         <template v-if="document.errorMessage">
                             · {{ document.errorMessage }}
                         </template>
+                    </span>
+                    <span
+                        v-if="expiresSoon(document)"
+                        class="mt-0.5 flex items-center gap-1 text-xs text-warning"
+                        :title="t('documents.retention.hint', { days: retentionDays })"
+                    >
+                        <UIcon name="i-lucide-clock" class="size-3.5 flex-none" />
+                        {{ t("documents.retention.expires", daysLeft(document)) }}
                     </span>
                 </span>
             </div>

@@ -1,7 +1,10 @@
-import { createSharedComposable } from "@vueuse/core";
+import { createSharedComposable, useIntervalFn } from "@vueuse/core";
 import { db } from "~/stores/db";
 import type { StoredDocument } from "~/types/storedDocument";
 import type { StoredEntityGroup } from "~/types/storedEntity";
+
+/** How often the retention sweep runs while the app stays open. */
+const SWEEP_INTERVAL_MS = 60 * 60 * 1000;
 
 /** Statuses that mean the document still needs work. */
 const UNFINISHED: StoredDocument["status"][] = [
@@ -70,6 +73,9 @@ export const useDocumentQueue = createSharedComposable(() => {
         await recoverInterrupted();
         void pump();
     });
+
+    // A tab can stay open for days, so the sweep does not wait for a reload.
+    useIntervalFn(() => void cleanupOldDocuments(), SWEEP_INTERVAL_MS);
 
     /**
      * Puts a failed document back in the queue.

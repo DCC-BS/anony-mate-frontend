@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useLocalStorage } from "@vueuse/core";
+
 const { t } = useI18n();
 const localePath = useLocalePath();
 const {
@@ -12,6 +14,18 @@ const {
 } =
     useDocumentQueue();
 const { deleteDocument } = getDocumentService();
+const { retentionDays } = useDocumentRetention();
+const { downloadPdfs, isDownloading } = useBatchPdfDownload();
+
+const showRetentionHint = useLocalStorage("retention-hint-visible", true);
+
+/** Ids ticked for a batch download. */
+const selected = ref<string[]>([]);
+// A ticked document can be deleted, by hand or by the retention sweep.
+watch(documents, (current) => {
+    const ids = new Set(current.map((document) => document.id));
+    selected.value = selected.value.filter((id) => ids.has(id));
+});
 
 const query = ref("");
 
@@ -51,17 +65,57 @@ const hasDocuments = computed(() => documents.value.length > 0);
             <UProgress :model-value="progress" />
         </UCard>
 
-        <UInput
-            v-if="hasDocuments"
-            v-model="query"
-            icon="i-lucide-search"
-            size="sm"
-            :placeholder="t('documents.search')"
-        />
+        <!-- Client only: the dismissed state lives in localStorage, which the server cannot read -->
+        <ClientOnly>
+            <UAlert
+                v-if="showRetentionHint"
+                icon="i-lucide-info"
+                color="info"
+                variant="soft"
+                :title="t('documents.retention.title')"
+                :description="t('documents.retention.description', { days: retentionDays })"
+                close
+                @update:open="(open) => (showRetentionHint = open)"
+            />
+        </ClientOnly>
+
+        <div v-if="hasDocuments" class="flex flex-wrap items-center gap-2">
+            <UInput
+                v-model="query"
+                class="min-w-48 flex-1"
+                icon="i-lucide-search"
+                size="sm"
+                :placeholder="t('documents.search')"
+            />
+            <!-- One group, so the actions wrap together on a narrow screen. -->
+            <div v-if="selected.length > 0" class="flex items-center gap-2">
+                <span class="text-xs text-muted tabular-nums">
+                    {{ t("documents.batch.selected", { count: selected.length }) }}
+                </span>
+                <UButton
+                    icon="i-lucide-download"
+                    size="sm"
+                    :loading="isDownloading"
+                    @click="downloadPdfs(selected)"
+                >
+                    {{ t("documents.batch.download", selected.length) }}
+                </UButton>
+                <UButton
+                    variant="ghost"
+                    color="neutral"
+                    size="sm"
+                    :disabled="isDownloading"
+                    @click="selected = []"
+                >
+                    {{ t("documents.batch.clear") }}
+                </UButton>
+            </div>
+        </div>
 
         <div v-if="hasDocuments" class="flex min-h-0 flex-1 flex-col">
             <DocumentsDocumentTable
                 id="document-list"
+                v-model:selected="selected"
                 :documents="visibleDocuments"
                 :queue-positions="queuePositions"
                 :scan-progress="scanProgress"

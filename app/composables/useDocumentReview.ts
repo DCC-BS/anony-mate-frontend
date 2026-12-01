@@ -71,24 +71,7 @@ export function useDocumentReview(documentId: MaybeRefOrGetter<string>) {
 
     const { counts, groups, occurrenceCount } = useDetectionGroups(detections);
 
-    const { types } = useEntityGroups();
-
-    /** Replacement template per entity type, for the redacted renderings.
-     *
-     * `{name}` is filled in here: a type's name is the same wherever it is
-     * written, so every reader of the map — the document, the export, the
-     * preview — gets it without carrying the types around as well. */
-    const replacements = computed(() =>
-        Object.fromEntries(
-            types.value.map((type) => [
-                type.name,
-                type.replacement.replaceAll(
-                    "{name}",
-                    type.displayName || type.name,
-                ),
-            ]),
-        ),
-    );
+    const { replacements } = useEntityGroups();
 
     const {
         setState,
