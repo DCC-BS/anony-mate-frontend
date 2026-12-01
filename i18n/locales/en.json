@@ -42,7 +42,7 @@
         },
         "preset": {
             "default": "Default",
-            "legal": "Legal",
+            "legal": "Basic",
             "full": "Full"
         },
         "confirm": {
@@ -348,7 +348,7 @@
         },
         "group": {
             "title": "What is searched for",
-            "description": "Choose which kinds of personal data are searched for: \"Default\" looks for people and places only, \"Full\" for every category. Create your own selections under \"Search schema\"."
+            "description": "Choose which kinds of personal data are searched for: \"Full\" looks for every category and is preselected, \"Basic\" only for people, places, organisations, dates and phone numbers. Create your own selections under \"Search schema\"."
         },
         "outputText": {
             "title": "Output: review text",
@@ -368,7 +368,7 @@
         },
         "entityGroups": {
             "title": "Detection groups",
-            "description": "A group bundles categories that are searched for together. The built-in groups \"Default\", \"Legal\" and \"Full\" always stay; create your own here."
+            "description": "A group bundles categories that are searched for together. The built-in groups \"Basic\" and \"Full\" always stay; create your own here."
         },
         "blacklist": {
             "title": "Never redact",

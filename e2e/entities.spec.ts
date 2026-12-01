@@ -50,10 +50,10 @@ test.describe("entities", () => {
         await page.goto("/entities?tab=groups");
         await waitForHydration(page);
 
-        // Every preset group detects person and ort; open the default group.
+        // Every preset group detects person and ort; open the basic group.
         await page
             .locator("#group-panel button")
-            .filter({ hasText: "Standard" })
+            .filter({ hasText: "Einfach" })
             .click();
         const available = page.getByRole("group", { name: "Verfügbar" });
         const members = page.getByRole("group", { name: "In der Gruppe" });

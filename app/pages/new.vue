@@ -13,12 +13,16 @@ const markedPdf = ref(false);
 /** True from the click until the queue has the documents and the route moves. */
 const isStarting = ref(false);
 
-// Pick the first group as soon as the presets are seeded.
+// Pick the full preset as soon as the presets are seeded: missing a category
+// costs more than reviewing a few findings too many.
 watch(
     groups,
     (available) => {
         if (!selectedGroup.value && available.length > 0) {
-            selectedGroup.value = available[0]?.id;
+            const full = available.find(
+                (group) => group.builtin && group.name === "full"
+            );
+            selectedGroup.value = (full ?? available[0])?.id;
         }
     },
     { immediate: true }

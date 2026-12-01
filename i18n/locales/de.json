@@ -42,7 +42,7 @@
         },
         "preset": {
             "default": "Standard",
-            "legal": "Rechtlich",
+            "legal": "Einfach",
             "full": "Vollständig"
         },
         "confirm": {
@@ -348,7 +348,7 @@
         },
         "group": {
             "title": "Was gesucht wird",
-            "description": "Wählen Sie, welche Arten von Personendaten gesucht werden: «Standard» sucht nur Personen und Orte, «Vollständig» alle Kategorien. Eigene Zusammenstellungen legen Sie unter «Such-Schema» an."
+            "description": "Wählen Sie, welche Arten von Personendaten gesucht werden: «Vollständig» sucht alle Kategorien und ist vorausgewählt, «Einfach» nur Personen, Orte, Organisationen, Daten und Telefonnummern. Eigene Zusammenstellungen legen Sie unter «Such-Schema» an."
         },
         "outputText": {
             "title": "Ausgabe: Text prüfen",
@@ -368,7 +368,7 @@
         },
         "entityGroups": {
             "title": "Erkennungsgruppen",
-            "description": "Eine Gruppe fasst Kategorien zusammen, die gemeinsam gesucht werden. Die vorgegebenen Gruppen «Standard», «Rechtlich» und «Vollständig» bleiben bestehen; eigene legen Sie hier an."
+            "description": "Eine Gruppe fasst Kategorien zusammen, die gemeinsam gesucht werden. Die vorgegebenen Gruppen «Einfach» und «Vollständig» bleiben bestehen; eigene legen Sie hier an."
         },
         "blacklist": {
             "title": "Nie schwärzen",

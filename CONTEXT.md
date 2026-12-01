@@ -17,7 +17,7 @@ What an entity type is called in the interface and in its replacement (e.g. `AHV
 _Avoid_: title, caption
 
 **Preset**:
-A curated set of entity types served by the backend (`default`, `legal`, `full`). Presets are seeded into IndexedDB as the built-in groups on first run and refreshed from the API on every run.
+A curated set of entity types served by the backend (`default`, `legal`, `full`). Only `legal` (shown as «Einfach») and `full` (preselected) are seeded; `default` is a subset of `legal` and left out. Presets are seeded into IndexedDB as the built-in groups on first run and refreshed from the API on every run.
 _Avoid_: profile, template
 
 **Detection Group**:
