@@ -13,16 +13,20 @@ const markedPdf = ref(false);
 /** True from the click until the queue has the documents and the route moves. */
 const isStarting = ref(false);
 
-// Pick the full preset as soon as the presets are seeded: missing a category
-// costs more than reviewing a few findings too many.
+// Pick the full preset: missing a category costs more than reviewing a few
+// findings too many. On a first run the presets are seeded one by one, so a
+// group picked before the full preset arrives is swapped for it, unless the
+// user has chosen a group since.
+let autoPicked: string | undefined;
 watch(
     groups,
     (available) => {
-        if (!selectedGroup.value && available.length > 0) {
-            const full = available.find(
-                (group) => group.builtin && group.name === "full"
-            );
-            selectedGroup.value = (full ?? available[0])?.id;
+        const full = available.find(
+            (group) => group.builtin && group.name === "full"
+        );
+        if (!selectedGroup.value || selectedGroup.value === autoPicked) {
+            autoPicked = (full ?? available[0])?.id;
+            selectedGroup.value = autoPicked;
         }
     },
     { immediate: true }
