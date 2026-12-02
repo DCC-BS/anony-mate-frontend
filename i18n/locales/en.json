@@ -364,7 +364,7 @@
         },
         "group": {
             "title": "What is searched for",
-            "description": "Choose which kinds of personal data are searched for: \"Full\" looks for every category and is preselected, \"Basic\" only for people, places, organisations, dates and phone numbers. Create your own selections under \"Search schema\"."
+            "description": "Choose which kinds of personal data are searched for: \"Full\" looks for every category and is preselected, \"Basic\" only for people, places, postcodes, organisations, dates and phone numbers. Create your own selections under \"Search schema\"."
         },
         "outputText": {
             "title": "Output: review text",

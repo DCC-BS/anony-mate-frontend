@@ -364,7 +364,7 @@
         },
         "group": {
             "title": "Was gesucht wird",
-            "description": "Wählen Sie, welche Arten von Personendaten gesucht werden: «Vollständig» sucht alle Kategorien und ist vorausgewählt, «Einfach» nur Personen, Orte, Organisationen, Daten und Telefonnummern. Eigene Zusammenstellungen legen Sie unter «Such-Schema» an."
+            "description": "Wählen Sie, welche Arten von Personendaten gesucht werden: «Vollständig» sucht alle Kategorien und ist vorausgewählt, «Einfach» nur Personen, Orte, Postleitzahlen, Organisationen, Daten und Telefonnummern. Eigene Zusammenstellungen legen Sie unter «Such-Schema» an."
         },
         "outputText": {
             "title": "Ausgabe: Text prüfen",
