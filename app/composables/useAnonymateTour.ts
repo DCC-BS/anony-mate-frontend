@@ -17,7 +17,11 @@ export type TourPhase =
 export type AnonymateTour = OnboadingStepBuilder<TourPhase>;
 
 type StepOptions = Pick<OnboardingStep, "element"> &
-    Pick<StepPopoverOverride, "side" | "align">;
+    Pick<StepPopoverOverride, "side" | "align"> & {
+        /** Popover texts in place of `onboarding.<key>.title|description`. */
+        title?: () => string;
+        description?: () => string;
+    };
 
 /**
  * Builds the AnonyMate onboarding tour for `<FirstRunOrchestrator>`, which the
@@ -35,6 +39,7 @@ export function useAnonymateTour(): AnonymateTour {
     const router = useRouter();
     const localePath = useLocalePath();
     const logger = useLogger();
+    const notes = useImportantNotes();
 
     const { addPhases } = useOnboardingBuilder({
         showProgress: true,
@@ -86,19 +91,20 @@ export function useAnonymateTour(): AnonymateTour {
 
     /**
      * Builds a step whose popover texts come from `onboarding.<key>.title` and
-     * `onboarding.<key>.description`.
+     * `onboarding.<key>.description`, unless the options bring their own.
      *
      * @param key - The i18n key of the step.
-     * @param options - Highlighted element and popover placement.
+     * @param options - Highlighted element, popover placement and texts.
      */
     function step(key: string, options: StepOptions): OnboardingStep {
-        const { side, align, ...driveStep } = options;
+        const { side, align, title, description, ...driveStep } = options;
 
         return {
             ...driveStep,
             popover: {
-                title: () => t(`onboarding.${key}.title`),
-                description: () => t(`onboarding.${key}.description`),
+                title: title ?? (() => t(`onboarding.${key}.title`)),
+                description:
+                    description ?? (() => t(`onboarding.${key}.description`)),
                 side,
                 align,
             },
@@ -130,6 +136,14 @@ export function useAnonymateTour(): AnonymateTour {
     ])
         .switchPhase("documents")
         .addSteps([
+            // The notes the disclaimer has the user confirm, repeated first
+            // because they matter more than any feature.
+            step("notes", {
+                side: "bottom",
+                align: "center",
+                title: () => notes.title.value,
+                description: () => notes.html.value,
+            }),
             step("welcome", { side: "bottom", align: "center" }),
             step("documentList", {
                 element: "#document-list",

@@ -150,7 +150,7 @@ export default defineNuxtConfig({
             useDummyData: process.env.DUMMY,
             pollIntervalMs: Number(process.env.POLL_INTERVAL_MS) || 3000,
             documentRetentionDays:
-                Number(process.env.DOCUMENT_RETENTION_DAYS) || 7,
+                Number(process.env.DOCUMENT_RETENTION_DAYS) || 30,
             logger: {
                 // Override at runtime with NUXT_PUBLIC_LOGGER_LOGLEVEL. Production
                 // images default to info, so an unset runtime var is not debug.

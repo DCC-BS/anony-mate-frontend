@@ -44,14 +44,10 @@ describe("getEntityService", () => {
         await service.syncBuiltins(async () => preset);
 
         const groups = await service.getGroups();
-        expect(groups.map((g) => g.name).sort()).toEqual([
-            "default",
-            "full",
-            "legal",
-        ]);
+        expect(groups.map((g) => g.name).sort()).toEqual(["full", "legal"]);
         expect(groups).toContainEqual(
             expect.objectContaining({
-                name: "default",
+                name: "legal",
                 labels: ["person", "ort"],
                 builtin: true,
             }),
@@ -92,6 +88,26 @@ describe("getEntityService", () => {
         const stored = await db.entityTypes.get("person");
         expect(stored?.description).toBe("mine");
         expect(stored?.customised).toBe(true);
+    });
+
+    it("drops a built-in group whose preset is no longer seeded", async () => {
+        await service.saveGroup({
+            name: "default",
+            description: "",
+            labels: ["person", "ort"],
+            builtin: true,
+        });
+        await service.saveGroup({
+            name: "mine",
+            description: "",
+            labels: ["person"],
+            builtin: false,
+        });
+
+        await service.syncBuiltins(async () => preset);
+
+        const names = (await service.getGroups()).map((g) => g.name).sort();
+        expect(names).toEqual(["full", "legal", "mine"]);
     });
 
     it("drops a built-in type no preset mentions any more", async () => {

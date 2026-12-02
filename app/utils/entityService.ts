@@ -10,8 +10,13 @@ import {
 } from "~/types/storedEntity";
 import { DEFAULT_REPLACEMENT } from "~/utils/replacementText";
 
-/** Presets the API serves; seeded into IndexedDB as the built-in groups. */
-const BUILTIN_PRESETS: EntityTypePreset[] = ["default", "legal", "full"];
+/**
+ * Presets seeded into IndexedDB as the built-in groups.
+ *
+ * The API's `default` preset is left out: its types are a subset of `legal`,
+ * and two groups that close together only made the choice harder.
+ */
+const BUILTIN_PRESETS: EntityTypePreset[] = ["legal", "full"];
 
 /**
  * Persistence layer for entity types, detection groups and never-redact terms.
@@ -204,6 +209,21 @@ export function getEntityService() {
         await pruneBuiltins(
             new Set(presets.flatMap((types) => Object.keys(types))),
         );
+        await pruneBuiltinGroups();
+    }
+
+    /**
+     * Drops built-in groups of presets no longer seeded.
+     *
+     * A browser that seeded a retired preset would otherwise keep offering it.
+     * Its documents keep the group's name, so they still show where they came
+     * from.
+     */
+    async function pruneBuiltinGroups(): Promise<void> {
+        const presets = new Set<string>(BUILTIN_PRESETS);
+        await db.entityGroups
+            .filter((group) => group.builtin && !presets.has(group.name))
+            .delete();
     }
 
     /**

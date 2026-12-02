@@ -42,7 +42,7 @@
         },
         "preset": {
             "default": "Default",
-            "legal": "Legal",
+            "legal": "Basic",
             "full": "Full"
         },
         "confirm": {
@@ -123,7 +123,23 @@
             "redactingProgress": "Detecting ({percent}%)"
         },
         "search": "Search documents…",
-        "noMatches": "No matches."
+        "noMatches": "No matches.",
+        "retention": {
+            "title": "Stored locally",
+            "description": "Your documents are kept in this browser only. AnonyMate deletes a document automatically once it has not been edited for {days} days.",
+            "expires": "Deleted today | Deleted within 24 hours | Deleted in {n} days",
+            "hint": "Documents are deleted from this browser {days} days after their last edit."
+        },
+        "batch": {
+            "selectAll": "Select all PDFs",
+            "select": "Select {name}",
+            "selected": "{count} selected",
+            "download": "Download marked PDF | Download marked PDFs",
+            "clear": "Clear selection",
+            "done": "Marked PDF downloaded | {count} marked PDFs downloaded",
+            "partlyFailed": "{count} marked PDF could not be created | {count} marked PDFs could not be created",
+            "failed": "The marked PDFs could not be downloaded"
+        }
     },
     "new": {
         "title": "New anonymisation",
@@ -136,7 +152,8 @@
         "chooseFiles": "Choose files",
         "staged": "Ready to process ({count})",
         "pastePlaceholder": "Paste text here, for example a case note or an excerpt from minutes.",
-        "pasteHint": "{chars} characters · never leaves your own infrastructure",
+        "pasteHint": "{chars} characters · @:new.privacy",
+        "privacy": "Never leaves the IT BS infrastructure",
         "pastedName": "Pasted text {date}",
         "pdfOnlyHint": "“Review PDF” only works for PDF files — remove other files or switch to “Review text”.",
         "start": "Start processing",
@@ -348,7 +365,7 @@
         },
         "group": {
             "title": "What is searched for",
-            "description": "Choose which kinds of personal data are searched for: \"Default\" looks for people and places only, \"Full\" for every category. Create your own selections under \"Search schema\"."
+            "description": "Choose which kinds of personal data are searched for: \"Full\" looks for every category and is preselected, \"Basic\" only for people, places, postcodes, organisations, dates and phone numbers. Create your own selections under \"Search schema\"."
         },
         "outputText": {
             "title": "Output: review text",
@@ -356,7 +373,7 @@
         },
         "outputPdfReview": {
             "title": "Output: review the PDF",
-            "description": "For PDF files the layout, images and scans are kept: you review the original here, with a mark on every finding, including text in images and plans. You take marks out or add new ones and export the marked PDF from that. The redaction itself is applied in a program such as Kofax Power PDF or Adobe Acrobat. Only then is the content removed."
+            "description": "Important: for PDF files the layout, images and scans are kept! AnonyMate places a mark on every finding, including text in images and plans. You review the marks and can correct or add to them before you export the PDF with the marks. Afterwards you must apply the redaction yourself in a program such as Kofax Power PDF or Adobe Acrobat. Only then is the content removed."
         },
         "start": {
             "title": "Start",
@@ -368,7 +385,7 @@
         },
         "entityGroups": {
             "title": "Detection groups",
-            "description": "A group bundles categories that are searched for together. The built-in groups \"Default\", \"Legal\" and \"Full\" always stay; create your own here."
+            "description": "A group bundles categories that are searched for together. The built-in groups \"Basic\" and \"Full\" always stay; create your own here."
         },
         "blacklist": {
             "title": "Never redact",
@@ -378,5 +395,11 @@
             "title": "You're all set",
             "description": "Restart the tour any time with \"Help\" at the top right."
         }
+    },
+    "notes": {
+        "title": "Important notes",
+        "verify": "Anonymisation and pseudonymisation by AnonyMate are not perfect. You must always check and verify the results.",
+        "whatToRedact": "Which information you need to anonymise depends on the use case and on who receives the document. The data protection officer's leaflet on personal data can help.",
+        "merkblatt": "Personal data leaflet (PDF, German)"
     }
 }

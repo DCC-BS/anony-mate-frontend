@@ -42,7 +42,7 @@
         },
         "preset": {
             "default": "Standard",
-            "legal": "Rechtlich",
+            "legal": "Einfach",
             "full": "Vollständig"
         },
         "confirm": {
@@ -123,7 +123,23 @@
             "redactingProgress": "Wird geprüft ({percent} %)"
         },
         "search": "Dokument suchen…",
-        "noMatches": "Keine Treffer."
+        "noMatches": "Keine Treffer.",
+        "retention": {
+            "title": "Lokale Speicherung",
+            "description": "Ihre Dokumente liegen nur in diesem Browser. AnonyMate löscht ein Dokument automatisch, wenn es {days} Tage lang nicht bearbeitet wurde.",
+            "expires": "Wird heute gelöscht | Wird innert 24 Stunden gelöscht | Wird in {n} Tagen gelöscht",
+            "hint": "Dokumente werden {days} Tage nach der letzten Bearbeitung aus diesem Browser gelöscht."
+        },
+        "batch": {
+            "selectAll": "Alle PDFs auswählen",
+            "select": "{name} auswählen",
+            "selected": "{count} ausgewählt",
+            "download": "Markiertes PDF herunterladen | Markierte PDFs herunterladen",
+            "clear": "Auswahl aufheben",
+            "done": "Markiertes PDF heruntergeladen | {count} markierte PDFs heruntergeladen",
+            "partlyFailed": "{count} markiertes PDF konnte nicht erstellt werden | {count} markierte PDFs konnten nicht erstellt werden",
+            "failed": "Die markierten PDFs konnten nicht heruntergeladen werden"
+        }
     },
     "new": {
         "title": "Neu anonymisieren",
@@ -136,7 +152,8 @@
         "chooseFiles": "Dateien auswählen",
         "staged": "Bereit zur Verarbeitung ({count})",
         "pastePlaceholder": "Text hier einfügen, z. B. eine Aktennotiz oder einen Protokollausschnitt.",
-        "pasteHint": "{chars} Zeichen · verlässt die eigene Infrastruktur nicht",
+        "pasteHint": "{chars} Zeichen · @:new.privacy",
+        "privacy": "Verlässt die IT-BS-Infrastruktur nicht",
         "pastedName": "Eingefügter Text {date}",
         "pdfOnlyHint": "„PDF prüfen“ funktioniert nur mit PDF-Dateien — entferne andere Dateien oder wechsle zu „Text prüfen“.",
         "start": "Verarbeitung starten",
@@ -348,7 +365,7 @@
         },
         "group": {
             "title": "Was gesucht wird",
-            "description": "Wählen Sie, welche Arten von Personendaten gesucht werden: «Standard» sucht nur Personen und Orte, «Vollständig» alle Kategorien. Eigene Zusammenstellungen legen Sie unter «Such-Schema» an."
+            "description": "Wählen Sie, welche Arten von Personendaten gesucht werden: «Vollständig» sucht alle Kategorien und ist vorausgewählt, «Einfach» nur Personen, Orte, Postleitzahlen, Organisationen, Daten und Telefonnummern. Eigene Zusammenstellungen legen Sie unter «Such-Schema» an."
         },
         "outputText": {
             "title": "Ausgabe: Text prüfen",
@@ -356,7 +373,7 @@
         },
         "outputPdfReview": {
             "title": "Ausgabe: PDF prüfen",
-            "description": "Bei PDF-Dateien bleiben Layout, Bilder und Scans erhalten: Sie prüfen das Original hier, mit einer Markierung auf jeder Fundstelle, auch auf Text in Bildern und Plänen. Sie nehmen Markierungen heraus oder ergänzen welche und exportieren daraus das markierte PDF. Die Schwärzung selbst wenden Sie in einem Programm wie Kofax Power PDF oder Adobe Acrobat an. Erst dann ist der Inhalt entfernt."
+            "description": "Wichtig: Bei PDF-Dateien bleiben Layout, Bilder und Scans erhalten! AnonyMate erstellt Markierungen auf jeder Fundstelle, auch auf Text in Bildern und Plänen. Sie prüfen die Markierungen und können diese korrigieren oder ergänzen, bevor Sie dann das PDF mit den Markierungen exportieren. Anschliessend müssen Sie die Schwärzung selbst in einem Programm wie Kofax Power PDF oder Adobe Acrobat vornehmen. Erst dann ist der Inhalt entfernt."
         },
         "start": {
             "title": "Starten",
@@ -368,7 +385,7 @@
         },
         "entityGroups": {
             "title": "Erkennungsgruppen",
-            "description": "Eine Gruppe fasst Kategorien zusammen, die gemeinsam gesucht werden. Die vorgegebenen Gruppen «Standard», «Rechtlich» und «Vollständig» bleiben bestehen; eigene legen Sie hier an."
+            "description": "Eine Gruppe fasst Kategorien zusammen, die gemeinsam gesucht werden. Die vorgegebenen Gruppen «Einfach» und «Vollständig» bleiben bestehen; eigene legen Sie hier an."
         },
         "blacklist": {
             "title": "Nie schwärzen",
@@ -378,5 +395,11 @@
             "title": "Sie sind startklar",
             "description": "Die Tour starten Sie jederzeit erneut über «Hilfe» oben rechts."
         }
+    },
+    "notes": {
+        "title": "Wichtige Hinweise",
+        "verify": "Die Anonymisierung/Pseudonymisierung durch AnonyMate ist nicht perfekt. Sie müssen die Ergebnisse zwingend kontrollieren und verifizieren.",
+        "whatToRedact": "Welche Informationen Sie anonymisieren müssen, ist vom Anwendungsfall und von der Empfängerschaft des Dokuments abhängig. Hilfestellung kann das Merkblatt Personendaten der Datenschutzbeauftragten leisten.",
+        "merkblatt": "Merkblatt Personendaten (PDF)"
     }
 }

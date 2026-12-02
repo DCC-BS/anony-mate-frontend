@@ -74,5 +74,22 @@ export const useEntityGroups = createSharedComposable(() => {
         );
     }
 
-    return { groups, types, blacklist, payloadFor, ...service };
+    /** Replacement template per entity type, for the redacted renderings.
+     *
+     * `{name}` is filled in here: a type's name is the same wherever it is
+     * written, so every reader of the map — the document, the export, the
+     * preview — gets it without carrying the types around as well. */
+    const replacements = computed(() =>
+        Object.fromEntries(
+            types.value.map((type) => [
+                type.name,
+                type.replacement.replaceAll(
+                    "{name}",
+                    type.displayName || type.name,
+                ),
+            ]),
+        ),
+    );
+
+    return { groups, types, blacklist, replacements, payloadFor, ...service };
 });
