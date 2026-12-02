@@ -143,8 +143,11 @@ async function start() {
                             files: 'max-h-56 overflow-y-auto'
                         }"
                     />
-                    <p v-if="stagedFiles.length" class="text-xs text-muted">
-                        {{ t("new.staged", { count: stagedFiles.length }) }}
+                    <p class="text-xs text-muted">
+                        <template v-if="stagedFiles.length">
+                            {{ t("new.staged", { count: stagedFiles.length }) }} ·
+                        </template>
+                        {{ t("new.privacy") }}
                     </p>
                 </template>
 
