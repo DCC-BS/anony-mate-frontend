@@ -356,7 +356,7 @@
         },
         "outputPdfReview": {
             "title": "Ausgabe: PDF prüfen",
-            "description": "Bei PDF-Dateien bleiben Layout, Bilder und Scans erhalten: Sie prüfen das Original hier, mit einer Markierung auf jeder Fundstelle, auch auf Text in Bildern und Plänen. Sie nehmen Markierungen heraus oder ergänzen welche und exportieren daraus das markierte PDF. Die Schwärzung selbst wenden Sie in einem Programm wie Kofax Power PDF oder Adobe Acrobat an. Erst dann ist der Inhalt entfernt."
+            "description": "Wichtig: Bei PDF-Dateien bleiben Layout, Bilder und Scans erhalten! AnonyMate erstellt Markierungen auf jeder Fundstelle, auch auf Text in Bildern und Plänen. Sie prüfen die Markierungen und können diese korrigieren oder ergänzen, bevor Sie dann das PDF mit den Markierungen exportieren. Anschliessend müssen Sie die Schwärzung selbst in einem Programm wie Kofax Power PDF oder Adobe Acrobat vornehmen. Erst dann ist der Inhalt entfernt."
         },
         "start": {
             "title": "Starten",
@@ -378,5 +378,12 @@
             "title": "Sie sind startklar",
             "description": "Die Tour starten Sie jederzeit erneut über «Hilfe» oben rechts."
         }
+    },
+    "notes": {
+        "title": "Wichtige Hinweise",
+        "verify": "Die Anonymisierung/Pseudonymisierung durch AnonyMate ist nicht perfekt. Sie müssen die Ergebnisse zwingend kontrollieren und verifizieren.",
+        "whatToRedact": "Welche Informationen Sie anonymisieren müssen, ist vom Anwendungsfall und von der Empfängerschaft des Dokuments abhängig. Hilfestellung kann das Merkblatt Personendaten der Datenschutzbeauftragten leisten.",
+        "merkblatt": "Merkblatt Personendaten (PDF)",
+        "confirmation": "Ich habe die Hinweise gelesen und verstanden und bestätige, dass ich AnonyMate ausschliesslich unter Einhaltung der genannten Richtlinien verwende."
     }
 }

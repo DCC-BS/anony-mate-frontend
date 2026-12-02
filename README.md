@@ -85,7 +85,7 @@ Environment variables are validated using Varlock schemas (`.env.schema`, `.env.
 | `NUXT_PUBLIC_LOGGER_APP`                      | Service name in log lines (`app` field)                 | `anony-mate-frontend`         | string             |
 | **UI & Onboarding Flags**                     |                                                         |                               |                    |
 | `NUXT_PUBLIC_COMMON_UI_DISABLE_CHANGELOG`     | Disable changelog modal                                 | `true`                        | boolean            |
-| `NUXT_PUBLIC_COMMON_UI_DISABLE_DISCLAIMER`    | Disable disclaimer banner                               | `true`                        | boolean            |
+| `NUXT_PUBLIC_COMMON_UI_DISABLE_DISCLAIMER`    | Disable disclaimer banner                               | `false`                       | boolean            |
 | `NUXT_PUBLIC_COMMON_UI_DISABLE_ONBOARDING`    | Disable onboarding tour (off in CI)                     | `false`                       | boolean            |
 | `NUXT_PUBLIC_COMMON_UI_DISABLE_SYSTEM_STATUS` | Disable backend health indicator                        | `true`                        | boolean            |
 
