@@ -68,10 +68,14 @@ export function useBatchPdfDownload() {
             // One after another: each is a job in the API's queue anyway.
             for (const document of documents) {
                 try {
-                    files.push({
-                        name: markedPdfName(document.name),
-                        content: await markedPdfOf(document),
-                    });
+                    const content = await markedPdfOf(document);
+                    // Deleted while it waited its turn: its detections are
+                    // gone, so the file would leave unredacted.
+                    if (!(await db.documents.get(document.id))) {
+                        failed.push(document.name);
+                        continue;
+                    }
+                    files.push({ name: markedPdfName(document.name), content });
                 } catch (error) {
                     logger.error(
                         describeError(error),
@@ -117,6 +121,14 @@ export function useBatchPdfDownload() {
                     icon: "i-lucide-check",
                 });
             }
+        } catch (error) {
+            // Writing the ZIP failed after the documents were done.
+            logger.error(describeError(error), "Batch PDF download failed");
+            toast.add({
+                title: t("documents.batch.failed"),
+                color: "error",
+                icon: "i-lucide-circle-x",
+            });
         } finally {
             isDownloading.value = false;
         }

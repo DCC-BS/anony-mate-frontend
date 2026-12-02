@@ -137,7 +137,8 @@
             "download": "Markiertes PDF herunterladen | Markierte PDFs herunterladen",
             "clear": "Auswahl aufheben",
             "done": "Markiertes PDF heruntergeladen | {count} markierte PDFs heruntergeladen",
-            "partlyFailed": "{count} markiertes PDF konnte nicht erstellt werden | {count} markierte PDFs konnten nicht erstellt werden"
+            "partlyFailed": "{count} markiertes PDF konnte nicht erstellt werden | {count} markierte PDFs konnten nicht erstellt werden",
+            "failed": "Die markierten PDFs konnten nicht heruntergeladen werden"
         }
     },
     "new": {

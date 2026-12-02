@@ -137,7 +137,8 @@
             "download": "Download marked PDF | Download marked PDFs",
             "clear": "Clear selection",
             "done": "Marked PDF downloaded | {count} marked PDFs downloaded",
-            "partlyFailed": "{count} marked PDF could not be created | {count} marked PDFs could not be created"
+            "partlyFailed": "{count} marked PDF could not be created | {count} marked PDFs could not be created",
+            "failed": "The marked PDFs could not be downloaded"
         }
     },
     "new": {
