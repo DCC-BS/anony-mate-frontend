@@ -199,11 +199,28 @@ export function getDocumentService() {
             .below(threshold)
             .toArray();
 
-        for (const document of stale) {
-            await deleteDocument(document.id);
+        let removed = 0;
+        for (const { id } of stale) {
+            // Checked again where it is deleted: a document changed since the
+            // query above, by a recompute for one, is no longer stale.
+            const deleted = await db.transaction(
+                "rw",
+                [db.documents, db.detections],
+                async () => {
+                    const current = await db.documents.get(id);
+                    if (!current || current.updatedAt >= threshold) {
+                        return false;
+                    }
+                    await deleteDocument(id);
+                    return true;
+                },
+            );
+            if (deleted) {
+                removed += 1;
+            }
         }
 
-        return stale.length;
+        return removed;
     }
 
     return {
