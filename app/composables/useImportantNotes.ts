@@ -6,8 +6,8 @@ const MERKBLATT_PERSONENDATEN_URL =
  * The notes a user has to know before relying on AnonyMate: detection misses
  * things, and what has to go depends on the case.
  *
- * They appear twice on purpose, in the disclaimer the user confirms and on
- * the first slide of the tour, so they are written once here as HTML for both.
+ * The disclaimer says the same at length; the tour opens with them again, on
+ * purpose, because they matter more than any feature.
  *
  * @returns The notes' title and body.
  */

@@ -383,7 +383,6 @@
         "title": "Wichtige Hinweise",
         "verify": "Die Anonymisierung/Pseudonymisierung durch AnonyMate ist nicht perfekt. Sie müssen die Ergebnisse zwingend kontrollieren und verifizieren.",
         "whatToRedact": "Welche Informationen Sie anonymisieren müssen, ist vom Anwendungsfall und von der Empfängerschaft des Dokuments abhängig. Hilfestellung kann das Merkblatt Personendaten der Datenschutzbeauftragten leisten.",
-        "merkblatt": "Merkblatt Personendaten (PDF)",
-        "confirmation": "Ich habe die Hinweise gelesen und verstanden und bestätige, dass ich AnonyMate ausschliesslich unter Einhaltung der genannten Richtlinien verwende."
+        "merkblatt": "Merkblatt Personendaten (PDF)"
     }
 }

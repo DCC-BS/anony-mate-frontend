@@ -1,17 +1,17 @@
 <script lang="ts" setup>
+import type { DisclaimerConfig } from "@dcc-bs/common-ui.bs.js/types";
+import disclaimerHtml from "~/assets/disclaimer.html?raw";
+
+// AnonyMate's own text replaces the common-ui default; the confirmation is
+// common-ui's. Bumping the version re-arms the gate for every user.
+const disclaimer: DisclaimerConfig = {
+    appName: "AnonyMate",
+    contentHtml: disclaimerHtml,
+    version: "1.0.0",
+};
+
 // The tour visits several pages itself, so it is built here instead of on one.
 const onboardingBuilder = useAnonymateTour();
-
-const { t } = useI18n();
-const notes = useImportantNotes();
-// The shared disclaimer, with AnonyMate's own notes added as a last section.
-// Raise the version when the text changes, so everyone confirms it again.
-const disclaimer = computed(() => ({
-    appName: "AnonyMate",
-    version: "1.0.0",
-    postfixHtml: `<h3>4. ${notes.title.value}</h3>${notes.html.value}`,
-    confirmationText: t("notes.confirmation"),
-}));
 </script>
 
 <template>
