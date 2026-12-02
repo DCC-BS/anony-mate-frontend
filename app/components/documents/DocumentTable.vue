@@ -9,6 +9,10 @@ const props = defineProps<{
 const emit = defineEmits<{ retry: [id: string]; remove: [id: string] }>();
 /** Ids of the documents ticked for a batch download. */
 const selected = defineModel<string[]>("selected", { default: () => [] });
+defineSlots<{
+    /** Actions for the ticked documents, shown in the header in place of the column titles. */
+    selection(): unknown;
+}>();
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
@@ -92,8 +96,10 @@ function downloadMarked(document: StoredDocument): void {
         class="flex min-h-0 flex-col overflow-hidden ring ring-default"
         :ui="{ body: 'min-h-0 flex-1 p-0 sm:p-0 overflow-y-auto' }"
     >
+        <!-- Fixed height: the column titles and the selection actions swap
+             without the list below moving. -->
         <div
-            class="border-b border-default bg-muted px-5 py-2.5 text-meta font-medium uppercase tracking-wider text-dimmed"
+            class="h-10 border-b border-default bg-muted px-5 text-meta font-medium uppercase tracking-wider text-dimmed"
             :class="rowGrid"
         >
             <div class="flex">
@@ -104,12 +110,20 @@ function downloadMarked(document: StoredDocument): void {
                     @update:model-value="selectAll"
                 />
             </div>
-            <div>{{ t("documents.table.document") }}</div>
-            <div>{{ t("documents.table.status") }}</div>
-            <div class="hidden lg:block">{{ t("documents.table.output") }}</div>
-            <div class="hidden lg:block">{{ t("documents.table.group") }}</div>
-            <div class="hidden lg:block">{{ t("documents.table.detections") }}</div>
-            <div />
+            <div
+                v-if="selected.length > 0"
+                class="col-[2/-1] flex min-w-0 items-center gap-2 normal-case tracking-normal"
+            >
+                <slot name="selection" />
+            </div>
+            <template v-else>
+                <div>{{ t("documents.table.document") }}</div>
+                <div>{{ t("documents.table.status") }}</div>
+                <div class="hidden lg:block">{{ t("documents.table.output") }}</div>
+                <div class="hidden lg:block">{{ t("documents.table.group") }}</div>
+                <div class="hidden lg:block">{{ t("documents.table.detections") }}</div>
+                <div />
+            </template>
         </div>
 
         <component

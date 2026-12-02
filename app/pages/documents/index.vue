@@ -79,38 +79,13 @@ const hasDocuments = computed(() => documents.value.length > 0);
             />
         </ClientOnly>
 
-        <div v-if="hasDocuments" class="flex flex-wrap items-center gap-2">
-            <UInput
-                v-model="query"
-                class="min-w-48 flex-1"
-                icon="i-lucide-search"
-                size="sm"
-                :placeholder="t('documents.search')"
-            />
-            <!-- One group, so the actions wrap together on a narrow screen. -->
-            <div v-if="selected.length > 0" class="flex items-center gap-2">
-                <span class="text-xs text-muted tabular-nums">
-                    {{ t("documents.batch.selected", { count: selected.length }) }}
-                </span>
-                <UButton
-                    icon="i-lucide-download"
-                    size="sm"
-                    :loading="isDownloading"
-                    @click="downloadPdfs(selected)"
-                >
-                    {{ t("documents.batch.download", selected.length) }}
-                </UButton>
-                <UButton
-                    variant="ghost"
-                    color="neutral"
-                    size="sm"
-                    :disabled="isDownloading"
-                    @click="selected = []"
-                >
-                    {{ t("documents.batch.clear") }}
-                </UButton>
-            </div>
-        </div>
+        <UInput
+            v-if="hasDocuments"
+            v-model="query"
+            icon="i-lucide-search"
+            size="sm"
+            :placeholder="t('documents.search')"
+        />
 
         <div v-if="hasDocuments" class="flex min-h-0 flex-1 flex-col">
             <DocumentsDocumentTable
@@ -121,7 +96,31 @@ const hasDocuments = computed(() => documents.value.length > 0);
                 :scan-progress="scanProgress"
                 @retry="retry"
                 @remove="deleteDocument"
-            />
+            >
+                <template #selection>
+                    <span class="truncate text-xs text-muted tabular-nums">
+                        {{ t("documents.batch.selected", { count: selected.length }) }}
+                    </span>
+                    <UButton
+                        icon="i-lucide-download"
+                        size="xs"
+                        variant="soft"
+                        :loading="isDownloading"
+                        @click="downloadPdfs(selected)"
+                    >
+                        {{ t("documents.batch.download", selected.length) }}
+                    </UButton>
+                    <UButton
+                        variant="ghost"
+                        color="neutral"
+                        size="xs"
+                        :disabled="isDownloading"
+                        @click="selected = []"
+                    >
+                        {{ t("documents.batch.clear") }}
+                    </UButton>
+                </template>
+            </DocumentsDocumentTable>
 
             <p
                 v-if="!visibleDocuments.length"

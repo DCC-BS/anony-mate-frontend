@@ -134,10 +134,10 @@
             "selectAll": "Alle PDFs auswählen",
             "select": "{name} auswählen",
             "selected": "{count} ausgewählt",
-            "download": "PDF herunterladen | PDFs herunterladen",
+            "download": "Markiertes PDF herunterladen | Markierte PDFs herunterladen",
             "clear": "Auswahl aufheben",
-            "done": "PDF heruntergeladen | {count} PDFs heruntergeladen",
-            "partlyFailed": "{count} PDF konnte nicht erstellt werden | {count} PDFs konnten nicht erstellt werden"
+            "done": "Markiertes PDF heruntergeladen | {count} markierte PDFs heruntergeladen",
+            "partlyFailed": "{count} markiertes PDF konnte nicht erstellt werden | {count} markierte PDFs konnten nicht erstellt werden"
         }
     },
     "new": {

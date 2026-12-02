@@ -134,10 +134,10 @@
             "selectAll": "Select all PDFs",
             "select": "Select {name}",
             "selected": "{count} selected",
-            "download": "Download PDF | Download PDFs",
+            "download": "Download marked PDF | Download marked PDFs",
             "clear": "Clear selection",
-            "done": "PDF downloaded | {count} PDFs downloaded",
-            "partlyFailed": "{count} PDF could not be created | {count} PDFs could not be created"
+            "done": "Marked PDF downloaded | {count} marked PDFs downloaded",
+            "partlyFailed": "{count} marked PDF could not be created | {count} marked PDFs could not be created"
         }
     },
     "new": {

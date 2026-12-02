@@ -93,7 +93,7 @@ export function useBatchPdfDownload() {
                 const date = new Date().toISOString().slice(0, 10);
                 downloadBlob(
                     await zip.generateAsync({ type: "blob" }),
-                    `anonymate-${date}.zip`,
+                    `anonymate-markiert-${date}.zip`,
                 );
             }
 
