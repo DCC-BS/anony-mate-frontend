@@ -127,7 +127,7 @@
         "retention": {
             "title": "Stored locally",
             "description": "Your documents are kept in this browser only. AnonyMate deletes a document automatically once it has not been edited for {days} days.",
-            "expires": "Deleted today | Deleted tomorrow | Deleted in {n} days",
+            "expires": "Deleted today | Deleted within 24 hours | Deleted in {n} days",
             "hint": "Documents are deleted from this browser {days} days after their last edit."
         },
         "batch": {

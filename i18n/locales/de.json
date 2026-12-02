@@ -127,7 +127,7 @@
         "retention": {
             "title": "Lokale Speicherung",
             "description": "Ihre Dokumente liegen nur in diesem Browser. AnonyMate löscht ein Dokument automatisch, wenn es {days} Tage lang nicht bearbeitet wurde.",
-            "expires": "Wird heute gelöscht | Wird morgen gelöscht | Wird in {n} Tagen gelöscht",
+            "expires": "Wird heute gelöscht | Wird innert 24 Stunden gelöscht | Wird in {n} Tagen gelöscht",
             "hint": "Dokumente werden {days} Tage nach der letzten Bearbeitung aus diesem Browser gelöscht."
         },
         "batch": {
