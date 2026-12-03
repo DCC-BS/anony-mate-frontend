@@ -28,12 +28,11 @@ const isExporting = computed(() => props.busy ?? false);
 </script>
 
 <template>
-    <!-- As ReviewHeader: three tracks, controls in the outer two. The
-         tools stand with the export they feed, as in the text review. -->
-    <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-        <div
-            class="flex min-w-0 items-center gap-2 lg:pe-[calc(var(--width-workspace-nav)/2)]"
-        >
+    <!-- As ReviewHeader, less the view tabs in its middle track: the
+         title on the left, the controls on the right where the text review
+         has them. The tools stand with the export they feed. -->
+    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+        <div class="flex min-w-0 items-center gap-2">
             <ReviewDocumentTitle :document-id="props.documentId" :name="props.name">
                 {{ t("review.found", { count: props.counts.total }) }}
                 · {{ t("review.redactedCount", { count: props.counts.redacted }) }}
