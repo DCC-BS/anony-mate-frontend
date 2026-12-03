@@ -356,7 +356,7 @@
         },
         "documentList": {
             "title": "Your documents",
-            "description": "All documents you have processed and their status. A document processed as text opens for review with one click; a PDF with redaction marks is downloaded."
+            "description": "Here you see every document you have worked on and where it stands. Click a document to review it. There, the arrows ∧ and ∨ next to the back arrow open the previous or next document of the list, so you can review several documents one after another."
         },
         "newDocument": {
             "title": "New document",
@@ -364,7 +364,7 @@
         },
         "upload": {
             "title": "Add documents",
-            "description": "Drop one or more files here, or paste text directly."
+            "description": "Drop one or more files here or paste text directly. Besides PDF, Word and text, AnonyMate also takes tables: CSV, Excel (xlsx, xls) and Parquet."
         },
         "group": {
             "title": "What is searched for",
@@ -377,6 +377,10 @@
         "outputPdfReview": {
             "title": "Output: review the PDF",
             "description": "Important: for PDF files the layout, images and scans are kept! AnonyMate places a mark on every finding, including text in images and plans. You review the marks and can correct or add to them before you export the PDF with the marks. Afterwards you must apply the redaction yourself in a program such as Kofax Power PDF or Adobe Acrobat. Only then is the content removed."
+        },
+        "tables": {
+            "title": "Anonymising tables",
+            "description": "The output choice does not apply to tables, which are worked column by column. When you first open one, you pick the columns to anonymise. A free-text column is searched cell by cell for every category of the chosen group. When a column holds one category throughout, such as surnames, each of its cells is replaced, and the cells of one row share a number (Person-1, Person-2 …). Then you review the findings in the table and export it in its own format or as CSV."
         },
         "start": {
             "title": "Start",

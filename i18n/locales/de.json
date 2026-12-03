@@ -356,7 +356,7 @@
         },
         "documentList": {
             "title": "Ihre Dokumente",
-            "description": "Hier sehen Sie alle Dokumente, die Sie bearbeitet haben, und ihren Stand. Ein Dokument, das als Text bearbeitet wurde, öffnen Sie mit einem Klick zur Prüfung; ein PDF mit Schwärzungsmarkierungen laden Sie herunter."
+            "description": "Hier sehen Sie alle Dokumente, die Sie bearbeitet haben, und ihren Stand. Mit einem Klick öffnen Sie ein Dokument zur Prüfung. Dort führen die Pfeile ∧ und ∨ neben dem Zurück-Pfeil direkt zum vorherigen oder nächsten Dokument der Liste, so dass Sie mehrere Dokumente nacheinander prüfen können."
         },
         "newDocument": {
             "title": "Neues Dokument",
@@ -364,7 +364,7 @@
         },
         "upload": {
             "title": "Dokumente hinzufügen",
-            "description": "Ziehen Sie eine oder mehrere Dateien hierher oder fügen Sie Text direkt ein."
+            "description": "Ziehen Sie eine oder mehrere Dateien hierher oder fügen Sie Text direkt ein. Neben PDF, Word und Text nimmt AnonyMate auch Tabellen an: CSV, Excel (xlsx, xls) und Parquet."
         },
         "group": {
             "title": "Was gesucht wird",
@@ -377,6 +377,10 @@
         "outputPdfReview": {
             "title": "Ausgabe: PDF prüfen",
             "description": "Wichtig: Bei PDF-Dateien bleiben Layout, Bilder und Scans erhalten! AnonyMate erstellt Markierungen auf jeder Fundstelle, auch auf Text in Bildern und Plänen. Sie prüfen die Markierungen und können diese korrigieren oder ergänzen, bevor Sie dann das PDF mit den Markierungen exportieren. Anschliessend müssen Sie die Schwärzung selbst in einem Programm wie Kofax Power PDF oder Adobe Acrobat vornehmen. Erst dann ist der Inhalt entfernt."
+        },
+        "tables": {
+            "title": "Tabellen anonymisieren",
+            "description": "Für Tabellen gilt die Wahl der Ausgabe nicht, sie werden spaltenweise bearbeitet. Beim ersten Öffnen wählen Sie die Spalten aus, die anonymisiert werden. Eine Freitext-Spalte durchsucht AnonyMate Zelle für Zelle nach allen Kategorien der gewählten Gruppe. Enthält eine Spalte durchgehend eine Kategorie, etwa Nachnamen, wird jede ihrer Zellen ersetzt; die Zellen einer Zeile erhalten dabei dieselbe Nummer (Person-1, Person-2 …). Danach prüfen Sie die Funde in der Tabelle und exportieren sie im ursprünglichen Format oder als CSV."
         },
         "start": {
             "title": "Starten",
