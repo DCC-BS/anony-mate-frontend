@@ -25,9 +25,18 @@ const rowGrid =
  * What the document is worked for: the original as a PDF, its marks
  * reviewed over it, or the text read out of it and reviewed as text.
  */
-function outputOf(document: StoredDocument): "pdf" | "text" {
+function outputOf(document: StoredDocument): "pdf" | "text" | "table" {
+    if (document.tableReview) {
+        return "table";
+    }
     return document.pdfReview || document.markedPdf ? "pdf" : "text";
 }
+
+const OUTPUTS = {
+    pdf: { icon: "i-lucide-file", key: "documents.table.outputPdf" },
+    text: { icon: "i-lucide-align-left", key: "documents.table.outputText" },
+    table: { icon: "i-lucide-sheet", key: "documents.table.outputTable" }
+} as const;
 
 /** Documents still on their way through the API cannot be sent again. */
 function isBusy(document: StoredDocument): boolean {
@@ -90,7 +99,7 @@ function downloadMarked(document: StoredDocument): void {
                     class="grid size-7.5 flex-none place-items-center rounded-lg bg-(--ui-primary-soft) text-(--ui-primary-strong)"
                 >
                     <UIcon
-                        :name="isMarked(document) ? 'i-lucide-file-check' : 'i-lucide-file-text'"
+                        :name="isMarked(document) ? 'i-lucide-file-check' : document.tableReview ? 'i-lucide-sheet' : 'i-lucide-file-text'"
                         class="size-4"
                     />
                 </span>
@@ -125,15 +134,10 @@ function downloadMarked(document: StoredDocument): void {
 
             <div
                 class="hidden items-center gap-1.5 text-muted lg:flex"
-                :title="t(`documents.table.output${outputOf(document) === 'pdf' ? 'Pdf' : 'Text'}`)"
+                :title="t(OUTPUTS[outputOf(document)].key)"
             >
-                <UIcon
-                    :name="outputOf(document) === 'pdf' ? 'i-lucide-file' : 'i-lucide-align-left'"
-                    class="size-4 flex-none"
-                />
-                <span class="truncate">
-                    {{ t(`documents.table.output${outputOf(document) === "pdf" ? "Pdf" : "Text"}`) }}
-                </span>
+                <UIcon :name="OUTPUTS[outputOf(document)].icon" class="size-4 flex-none" />
+                <span class="truncate">{{ t(OUTPUTS[outputOf(document)].key) }}</span>
             </div>
 
             <div

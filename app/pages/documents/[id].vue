@@ -155,7 +155,11 @@ function selectFromDocument(id: string | undefined): void {
 </script>
 
 <template>
-    <div v-if="storedDocument" class="flex h-full min-h-0 flex-col gap-3 px-4 py-3">
+    <!-- A table has a review of its own: its columns are picked first, and
+         what was found is shown cell by cell. -->
+    <TableReview v-if="storedDocument?.tableReview" :document-id="documentId" />
+
+    <div v-else-if="storedDocument" class="flex h-full min-h-0 flex-col gap-3 px-4 py-3">
         <!-- A PDF whose marks are reviewed over the original: one view of the
              file with the marks on it, no text to show or preview. -->
         <ReviewPdfHeader

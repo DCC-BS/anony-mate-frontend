@@ -104,7 +104,7 @@ const viewItems = computed(() =>
 
             <ReviewExportMenu
                 v-model:blackout="blackout"
-                @export="emit('export', $event)"
+                @export="emit('export', $event as 'markdown' | 'text' | 'docx' | 'clipboard')"
             />
         </div>
     </div>
