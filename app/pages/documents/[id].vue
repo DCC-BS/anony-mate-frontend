@@ -11,6 +11,12 @@ const route = useRoute();
 
 const documentId = computed(() => String(route.params.id));
 
+// The undo history is the app's, not the document's: stepping on to the next
+// document would leave the last one's edits to undo from a page that does not
+// show them. The page is drawn anew for each document, so it starts empty here.
+const { clearHistory } = useCommandHistory();
+onMounted(clearHistory);
+
 const {
     storedDocument,
     isLoading,
@@ -156,6 +162,7 @@ function selectFromDocument(id: string | undefined): void {
             v-if="isPdfReview"
             v-model:tool="tool"
             v-model:marker-label="markerLabel"
+            :document-id="documentId"
             :name="storedDocument.name"
             :labels="availableLabels"
             :counts="counts"
@@ -170,6 +177,7 @@ function selectFromDocument(id: string | undefined): void {
             v-model:tool="tool"
             v-model:marker-label="markerLabel"
             :labels="availableLabels"
+            :document-id="documentId"
             :name="storedDocument.name"
             :counts="counts"
             @open-wizard="wizardOpen = true"

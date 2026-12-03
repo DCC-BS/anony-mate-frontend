@@ -231,7 +231,14 @@
         "contentMissing": "no content",
         "settings": "Settings",
         "unredactedCount": "{count} not redacted",
-        "redactedCount": "{count} redacted"
+        "redactedCount": "{count} redacted",
+        "steps": {
+            "previous": "Previous: {name}",
+            "next": "Next: {name}",
+            "previousLabel": "Previous document",
+            "nextLabel": "Next document",
+            "position": "Document {position} of {total}"
+        }
     },
     "entities": {
         "title": "Search schema",

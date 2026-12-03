@@ -231,7 +231,14 @@
         "contentMissing": "kein Inhalt",
         "settings": "Einstellungen",
         "unredactedCount": "{count} nicht geschwärzt",
-        "redactedCount": "{count} geschwärzt"
+        "redactedCount": "{count} geschwärzt",
+        "steps": {
+            "previous": "Vorheriges: {name}",
+            "next": "Nächstes: {name}",
+            "previousLabel": "Vorheriges Dokument",
+            "nextLabel": "Nächstes Dokument",
+            "position": "Dokument {position} von {total}"
+        }
     },
     "entities": {
         "title": "Such-Schema",

@@ -7,6 +7,8 @@
 import type { ReviewTool } from "~/composables/useDocumentReview";
 
 const props = defineProps<{
+    /** The document under review, to step from to its neighbours. */
+    documentId: string;
     name: string;
     /** Entity types this document was detected with. */
     labels: string[];
@@ -21,7 +23,6 @@ const tool = defineModel<ReviewTool>("tool", { default: "select" });
 const markerLabel = defineModel<string>("markerLabel", { default: "" });
 
 const { t } = useI18n();
-const localePath = useLocalePath();
 const { canUndo, canRedo, undo, redo } = useCommandHistory();
 const isExporting = computed(() => props.busy ?? false);
 </script>
@@ -33,23 +34,10 @@ const isExporting = computed(() => props.busy ?? false);
         <div
             class="flex min-w-0 items-center gap-2 lg:pe-[calc(var(--width-workspace-nav)/2)]"
         >
-            <UButton
-                variant="ghost"
-                color="neutral"
-                icon="i-lucide-arrow-left"
-                :to="localePath('/documents')"
-                :aria-label="t('review.back')"
-            />
-
-            <div class="min-w-0">
-                <h1 class="truncate text-title font-semibold text-highlighted">
-                    {{ props.name }}
-                </h1>
-                <p class="text-xs text-muted">
-                    {{ t("review.found", { count: props.counts.total }) }}
-                    · {{ t("review.redactedCount", { count: props.counts.redacted }) }}
-                </p>
-            </div>
+            <ReviewDocumentTitle :document-id="props.documentId" :name="props.name">
+                {{ t("review.found", { count: props.counts.total }) }}
+                · {{ t("review.redactedCount", { count: props.counts.redacted }) }}
+            </ReviewDocumentTitle>
         </div>
 
         <div class="flex items-center justify-end gap-2">
