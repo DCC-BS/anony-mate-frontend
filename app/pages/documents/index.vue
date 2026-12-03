@@ -15,17 +15,8 @@ const {
     useDocumentQueue();
 const { deleteDocument } = getDocumentService();
 const { retentionDays } = useDocumentRetention();
-const { downloadPdfs, isDownloading } = useBatchPdfDownload();
 
 const showRetentionHint = useLocalStorage("retention-hint-visible", true);
-
-/** Ids ticked for a batch download. */
-const selected = ref<string[]>([]);
-// A ticked document can be deleted, by hand or by the retention sweep.
-watch(documents, (current) => {
-    const ids = new Set(current.map((document) => document.id));
-    selected.value = selected.value.filter((id) => ids.has(id));
-});
 
 const query = ref("");
 
@@ -90,37 +81,12 @@ const hasDocuments = computed(() => documents.value.length > 0);
         <div v-if="hasDocuments" class="flex min-h-0 flex-1 flex-col">
             <DocumentsDocumentTable
                 id="document-list"
-                v-model:selected="selected"
                 :documents="visibleDocuments"
                 :queue-positions="queuePositions"
                 :scan-progress="scanProgress"
                 @retry="retry"
                 @remove="deleteDocument"
-            >
-                <template #selection>
-                    <span class="truncate text-xs text-muted tabular-nums">
-                        {{ t("documents.batch.selected", { count: selected.length }) }}
-                    </span>
-                    <UButton
-                        icon="i-lucide-download"
-                        size="xs"
-                        variant="soft"
-                        :loading="isDownloading"
-                        @click="downloadPdfs(selected)"
-                    >
-                        {{ t("documents.batch.download", selected.length) }}
-                    </UButton>
-                    <UButton
-                        variant="ghost"
-                        color="neutral"
-                        size="xs"
-                        :disabled="isDownloading"
-                        @click="selected = []"
-                    >
-                        {{ t("documents.batch.clear") }}
-                    </UButton>
-                </template>
-            </DocumentsDocumentTable>
+            />
 
             <p
                 v-if="!visibleDocuments.length"

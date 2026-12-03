@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import type { PdfAnnotationsResult } from "#shared/types/redactTypes";
+import type {
+    PdfAnnotationsResult,
+    TableRedactResult,
+} from "#shared/types/redactTypes";
 import { db } from "~/stores/db";
 import { getDocumentService } from "./documentService";
 
@@ -113,5 +116,161 @@ describe("replaceMarks", () => {
         expect(
             await db.detections.where("documentId").equals(documentId).count(),
         ).toBe(0);
+    });
+});
+
+describe("replaceTableDetections", () => {
+    beforeEach(async () => {
+        await db.detections.clear();
+    });
+
+    const documentId = "table-1";
+
+    /** Two whole columns of one row (first and last name), and a note naming a person twice. */
+    const result: TableRedactResult = {
+        columns: [
+            {
+                sheet: "CSV",
+                index: 0,
+                header: "Vorname",
+                entity: "person",
+                values: ["Hans", "Anna"],
+            },
+            {
+                sheet: "CSV",
+                index: 1,
+                header: "Nachname",
+                entity: "person",
+                values: ["Frei", "Wolf"],
+            },
+            {
+                sheet: "CSV",
+                index: 2,
+                header: "Notiz",
+                entity: null,
+                values: ["Anruf von Laura Meier", "Laura Meier, Basel"],
+            },
+        ],
+        entities: [
+            {
+                id: "a",
+                sheet: "CSV",
+                row: 2,
+                column: 2,
+                label: "person",
+                text: "Laura Meier",
+                start: 0,
+                end: 11,
+                confidence: 0.9,
+            },
+            {
+                id: "b",
+                sheet: "CSV",
+                row: 2,
+                column: 2,
+                label: "ort",
+                text: "Basel",
+                start: 13,
+                end: 18,
+                confidence: 0.9,
+            },
+            {
+                id: "c",
+                sheet: "CSV",
+                row: 1,
+                column: 2,
+                label: "person",
+                text: "Laura Meier",
+                start: 10,
+                end: 21,
+                confidence: 0.9,
+            },
+            {
+                id: "d",
+                sheet: "CSV",
+                row: 2,
+                column: 1,
+                label: "person",
+                text: "Wolf",
+                start: 0,
+                end: 4,
+                confidence: 1,
+            },
+            {
+                id: "e",
+                sheet: "CSV",
+                row: 1,
+                column: 0,
+                label: "person",
+                text: "Hans",
+                start: 0,
+                end: 4,
+                confidence: 1,
+            },
+            {
+                id: "f",
+                sheet: "CSV",
+                row: 1,
+                column: 1,
+                label: "person",
+                text: "Frei",
+                start: 0,
+                end: 4,
+                confidence: 1,
+            },
+            {
+                id: "g",
+                sheet: "CSV",
+                row: 2,
+                column: 0,
+                label: "person",
+                text: "Anna",
+                start: 0,
+                end: 4,
+                confidence: 1,
+            },
+        ],
+    };
+
+    async function stored() {
+        const rows = await db.detections
+            .where("documentId")
+            .equals(documentId)
+            .toArray();
+        return Object.fromEntries(
+            rows.map((row) => [
+                `${row.cell?.row}:${row.cell?.column}:${row.text}`,
+                row.subjectIndex,
+            ]),
+        );
+    }
+
+    it("numbers a row's whole cells as one record, before the free text", async () => {
+        await getDocumentService().replaceTableDetections(documentId, result);
+
+        expect(await stored()).toEqual({
+            "1:0:Hans": 1,
+            "1:1:Frei": 1,
+            "2:0:Anna": 2,
+            "2:1:Wolf": 2,
+            "1:2:Laura Meier": 3,
+            "2:2:Laura Meier": 3,
+            "2:2:Basel": 1,
+        });
+    });
+
+    it("leaves blacklisted words in free text but not in a column the reader declared", async () => {
+        await getDocumentService().replaceTableDetections(documentId, result, [
+            "laura",
+            "hans",
+        ]);
+
+        expect(Object.keys(await stored()).sort()).toEqual([
+            "1:0:Hans",
+            "1:1:Frei",
+            "2:0:Anna",
+            "2:1:Wolf",
+            "2:2:Basel",
+        ]);
     });
 });

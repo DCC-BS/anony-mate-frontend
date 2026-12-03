@@ -109,7 +109,8 @@
             "download": "Markiertes PDF herunterladen",
             "output": "Ausgabe",
             "outputPdf": "PDF",
-            "outputText": "Text"
+            "outputText": "Text",
+            "outputTable": "Tabelle"
         },
         "status": {
             "staged": "Wartet",
@@ -120,7 +121,8 @@
             "failedHint": "Verarbeitung fehlgeschlagen. Bitte erneut versuchen.",
             "queued": "Wartet ({position}.)",
             "marked": "PDF markiert (Kofax)",
-            "redactingProgress": "Wird geprüft ({percent} %)"
+            "redactingProgress": "Wird geprüft ({percent} %)",
+            "setup": "Spalten wählen"
         },
         "search": "Dokument suchen…",
         "noMatches": "Keine Treffer.",
@@ -129,16 +131,6 @@
             "description": "Ihre Dokumente liegen nur in diesem Browser. AnonyMate löscht ein Dokument automatisch, wenn es {days} Tage lang nicht bearbeitet wurde.",
             "expires": "Wird heute gelöscht | Wird innert 24 Stunden gelöscht | Wird in {n} Tagen gelöscht",
             "hint": "Dokumente werden {days} Tage nach der letzten Bearbeitung aus diesem Browser gelöscht."
-        },
-        "batch": {
-            "selectAll": "Alle PDFs auswählen",
-            "select": "{name} auswählen",
-            "selected": "{count} ausgewählt",
-            "download": "Markiertes PDF herunterladen | Markierte PDFs herunterladen",
-            "clear": "Auswahl aufheben",
-            "done": "Markiertes PDF heruntergeladen | {count} markierte PDFs heruntergeladen",
-            "partlyFailed": "{count} markiertes PDF konnte nicht erstellt werden | {count} markierte PDFs konnten nicht erstellt werden",
-            "failed": "Die markierten PDFs konnten nicht heruntergeladen werden"
         }
     },
     "new": {
@@ -148,7 +140,7 @@
             "paste": "Text einfügen"
         },
         "dropTitle": "Dateien hierher ziehen",
-        "dropHint": "PDF, DOCX, MD, TXT · Scans werden per OCR erschlossen",
+        "dropHint": "PDF, DOCX, MD, TXT · Tabellen als CSV, Excel, Parquet · Scans werden per OCR erschlossen",
         "chooseFiles": "Dateien auswählen",
         "staged": "Bereit zur Verarbeitung ({count})",
         "pastePlaceholder": "Text hier einfügen, z. B. eine Aktennotiz oder einen Protokollausschnitt.",
@@ -170,7 +162,11 @@
             "pdfReviewHelp": "Sie prüfen das PDF hier in AnonyMate: Jede Fundstelle wird als Markierung über dem Original angezeigt, auch auf Text in Bildern, Plänen und Scans. Sie nehmen Markierungen heraus oder ergänzen welche, und exportieren daraus das markierte PDF, dessen Schwärzung Sie in einem Programm wie Kofax Power PDF oder Adobe Acrobat anwenden.",
             "textReview": "Text prüfen",
             "textReviewHint": "Der Text wird ausgelesen und als neuer Text geprüft",
-            "textReviewHelp": "AnonyMate liest den Text aus dem Dokument (PDF, Word, …) und markiert die Personendaten darin. Sie prüfen jede Fundstelle hier, entscheiden, was ersetzt wird, und exportieren den anonymisierten Text als Word, Text oder Markdown. Das Ergebnis ist ein neuer Text: Layout, Bilder und Formatierung des Originals bleiben dabei nicht erhalten."
+            "textReviewHelp": "AnonyMate liest den Text aus dem Dokument (PDF, Word, …) und markiert die Personendaten darin. Sie prüfen jede Fundstelle hier, entscheiden, was ersetzt wird, und exportieren den anonymisierten Text als Word, Text oder Markdown. Das Ergebnis ist ein neuer Text: Layout, Bilder und Formatierung des Originals bleiben dabei nicht erhalten.",
+            "forDocuments": "Ausgabe für Dokumente",
+            "tableReview": "Tabelle prüfen",
+            "tableReviewHint": "Nach dem Lesen wählen Sie die Spalten, die anonymisiert werden. Die Tabelle kommt im Originalformat oder als CSV zurück.",
+            "tablesAside": "Die Tabelle wird für sich geprüft, ihre Spalten wählen Sie nach dem Lesen. | {count} Tabellen werden für sich geprüft, ihre Spalten wählen Sie nach dem Lesen."
         }
     },
     "review": {
@@ -231,7 +227,14 @@
         "contentMissing": "kein Inhalt",
         "settings": "Einstellungen",
         "unredactedCount": "{count} nicht geschwärzt",
-        "redactedCount": "{count} geschwärzt"
+        "redactedCount": "{count} geschwärzt",
+        "steps": {
+            "previous": "Vorheriges: {name}",
+            "next": "Nächstes: {name}",
+            "previousLabel": "Vorheriges Dokument",
+            "nextLabel": "Nächstes Dokument",
+            "position": "Dokument {position} von {total}"
+        }
     },
     "entities": {
         "title": "Such-Schema",
@@ -353,7 +356,7 @@
         },
         "documentList": {
             "title": "Ihre Dokumente",
-            "description": "Hier sehen Sie alle Dokumente, die Sie bearbeitet haben, und ihren Stand. Ein Dokument, das als Text bearbeitet wurde, öffnen Sie mit einem Klick zur Prüfung; ein PDF mit Schwärzungsmarkierungen laden Sie herunter."
+            "description": "Hier sehen Sie alle Dokumente, die Sie bearbeitet haben, und ihren Stand. Mit einem Klick öffnen Sie ein Dokument zur Prüfung. Dort führen die Pfeile ∧ und ∨ neben dem Zurück-Pfeil direkt zum vorherigen oder nächsten Dokument der Liste, so dass Sie mehrere Dokumente nacheinander prüfen können."
         },
         "newDocument": {
             "title": "Neues Dokument",
@@ -361,7 +364,7 @@
         },
         "upload": {
             "title": "Dokumente hinzufügen",
-            "description": "Ziehen Sie eine oder mehrere Dateien hierher oder fügen Sie Text direkt ein."
+            "description": "Ziehen Sie eine oder mehrere Dateien hierher oder fügen Sie Text direkt ein. Neben PDF, Word und Text nimmt AnonyMate auch Tabellen an: CSV, Excel (xlsx, xls) und Parquet."
         },
         "group": {
             "title": "Was gesucht wird",
@@ -374,6 +377,10 @@
         "outputPdfReview": {
             "title": "Ausgabe: PDF prüfen",
             "description": "Wichtig: Bei PDF-Dateien bleiben Layout, Bilder und Scans erhalten! AnonyMate erstellt Markierungen auf jeder Fundstelle, auch auf Text in Bildern und Plänen. Sie prüfen die Markierungen und können diese korrigieren oder ergänzen, bevor Sie dann das PDF mit den Markierungen exportieren. Anschliessend müssen Sie die Schwärzung selbst in einem Programm wie Kofax Power PDF oder Adobe Acrobat vornehmen. Erst dann ist der Inhalt entfernt."
+        },
+        "tables": {
+            "title": "Tabellen anonymisieren",
+            "description": "Für Tabellen gilt die Wahl der Ausgabe nicht, sie werden spaltenweise bearbeitet. Beim ersten Öffnen wählen Sie die Spalten aus, die anonymisiert werden. Eine Freitext-Spalte durchsucht AnonyMate Zelle für Zelle nach allen Kategorien der gewählten Gruppe. Enthält eine Spalte durchgehend eine Kategorie, etwa Nachnamen, wird jede ihrer Zellen ersetzt; die Zellen einer Zeile erhalten dabei dieselbe Nummer (Person-1, Person-2 …). Danach prüfen Sie die Funde in der Tabelle und exportieren sie im ursprünglichen Format oder als CSV."
         },
         "start": {
             "title": "Starten",
@@ -401,5 +408,56 @@
         "verify": "Die Anonymisierung/Pseudonymisierung durch AnonyMate ist nicht perfekt. Sie müssen die Ergebnisse zwingend kontrollieren und verifizieren.",
         "whatToRedact": "Welche Informationen Sie anonymisieren müssen, ist vom Anwendungsfall und von der Empfängerschaft des Dokuments abhängig. Hilfestellung kann das Merkblatt Personendaten der Datenschutzbeauftragten leisten.",
         "merkblatt": "Merkblatt Personendaten (PDF)"
+    },
+    "table": {
+        "setup": {
+            "subtitle": "Spalten wählen, die anonymisiert werden",
+            "column": "Spalte",
+            "values": "Erste Werte",
+            "mode": "Anonymisieren als",
+            "columns": "Spalten",
+            "pickAll": "Alle Spalten wählen",
+            "untitled": "Ohne Titel",
+            "letter": "Spalte {letter}",
+            "empty": "leer",
+            "freeText": "Freitext",
+            "freeTextHint": "Personendaten im Text suchen",
+            "wholeAs": "Ganze Spalte ersetzen als",
+            "modeOf": "Wie {column} anonymisiert wird",
+            "file": "Datei",
+            "sheetCount": "{count} Blatt | {count} Blätter",
+            "rowCount": "{count} Zeile | {count} Zeilen",
+            "delimiter": "Trennzeichen",
+            "delimiterHint": "Aus der Datei erkannt. Stimmen die Spalten nicht, ein anderes wählen.",
+            "delimiters": {
+                "comma": "Komma ( , )",
+                "semicolon": "Semikolon ( ; )",
+                "tab": "Tabulator",
+                "pipe": "Senkrechter Strich ( | )"
+            },
+            "modes": "So wird anonymisiert",
+            "freeTextExplained": "jeder Wert wird nach den Kategorien von «{group}» durchsucht, Funde werden ersetzt.",
+            "wholeColumn": "Ganze Spalte",
+            "wholeExplained": "jeder Wert wird ganz ersetzt, Zeile für Zeile durchnummeriert: Person-1, Person-2 …",
+            "summary": "{free} Freitext · {whole} ganz ersetzt",
+            "nothingPicked": "Mindestens eine Spalte wählen.",
+            "start": "Spalten anonymisieren | {n} Spalte anonymisieren | {n} Spalten anonymisieren",
+            "reading": "Datei wird gelesen …",
+            "unreadable": "Die Datei konnte nicht als Tabelle gelesen werden."
+        },
+        "review": {
+            "onlyFound": "Nur Zeilen mit Funden",
+            "rows": "{count} Zeile | {count} Zeilen",
+            "row": "Zeile",
+            "wholeAs": "ganz als {entity}",
+            "editColumns": "Spalten",
+            "scanning": "Spalten werden anonymisiert",
+            "noRows": "Keine Zeilen mit Funden."
+        },
+        "export": {
+            "original": "Originalformat ({suffix})",
+            "csv": "CSV",
+            "failed": "Die Tabelle konnte nicht geschrieben werden"
+        }
     }
 }

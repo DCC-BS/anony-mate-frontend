@@ -108,3 +108,68 @@ export const TaskStateSchema = z.object({
 });
 
 export type TaskState = z.infer<typeof TaskStateSchema>;
+
+/** One column of a table file's sheet, with a few of its values. */
+export const TableColumnSchema = z.object({
+    /** Position of the column, from 0. */
+    index: z.int(),
+    /** Text of the header cell; empty when the column has none. */
+    header: z.string(),
+    /** The first few values of the column that are not empty. */
+    samples: z.array(z.string()),
+});
+
+/** One sheet of a table file: a CSV or Parquet file has one. */
+export const TableSheetSchema = z.object({
+    name: z.string(),
+    /** Number of records below the header row. */
+    rows: z.int(),
+    columns: z.array(TableColumnSchema),
+});
+
+/** What a table file holds, for the reader to pick the columns to redact. */
+export const TableLayoutSchema = z.object({
+    /** Separator the CSV was read with; null for other formats. */
+    delimiter: z.string().nullable(),
+    sheets: z.array(TableSheetSchema),
+});
+
+/** A column picked for redaction, and how it is redacted. */
+export const TableColumnChoiceSchema = z.object({
+    sheet: z.string(),
+    index: z.int(),
+    /**
+     * Entity type every value of the column is, replaced as a whole; null
+     * for free text, scanned value by value for the document's entity types.
+     */
+    entity: z.string().nullable(),
+});
+
+/** A detection in one cell; `start` and `end` count within the cell's text. */
+export const TableEntitySchema = EntitySchema.extend({
+    sheet: z.string(),
+    /** Row of the cell, the header being row 0. */
+    row: z.int(),
+    /** Column of the cell, from 0. */
+    column: z.int(),
+});
+
+/** A picked column with every value it holds, from row 1 on. */
+export const TableColumnValuesSchema = TableColumnChoiceSchema.extend({
+    header: z.string(),
+    values: z.array(z.string()),
+});
+
+/** What a table redaction answers with: the picked columns and their detections. */
+export const TableRedactResultSchema = z.object({
+    columns: z.array(TableColumnValuesSchema),
+    entities: z.array(TableEntitySchema),
+});
+
+export type TableColumn = z.infer<typeof TableColumnSchema>;
+export type TableSheet = z.infer<typeof TableSheetSchema>;
+export type TableLayout = z.infer<typeof TableLayoutSchema>;
+export type TableColumnChoice = z.infer<typeof TableColumnChoiceSchema>;
+export type TableEntity = z.infer<typeof TableEntitySchema>;
+export type TableColumnValues = z.infer<typeof TableColumnValuesSchema>;
+export type TableRedactResult = z.infer<typeof TableRedactResultSchema>;
