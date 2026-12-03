@@ -129,16 +129,6 @@
             "description": "Your documents are kept in this browser only. AnonyMate deletes a document automatically once it has not been edited for {days} days.",
             "expires": "Deleted today | Deleted within 24 hours | Deleted in {n} days",
             "hint": "Documents are deleted from this browser {days} days after their last edit."
-        },
-        "batch": {
-            "selectAll": "Select all PDFs",
-            "select": "Select {name}",
-            "selected": "{count} selected",
-            "download": "Download marked PDF | Download marked PDFs",
-            "clear": "Clear selection",
-            "done": "Marked PDF downloaded | {count} marked PDFs downloaded",
-            "partlyFailed": "{count} marked PDF could not be created | {count} marked PDFs could not be created",
-            "failed": "The marked PDFs could not be downloaded"
         }
     },
     "new": {

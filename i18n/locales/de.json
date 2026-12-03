@@ -129,16 +129,6 @@
             "description": "Ihre Dokumente liegen nur in diesem Browser. AnonyMate löscht ein Dokument automatisch, wenn es {days} Tage lang nicht bearbeitet wurde.",
             "expires": "Wird heute gelöscht | Wird innert 24 Stunden gelöscht | Wird in {n} Tagen gelöscht",
             "hint": "Dokumente werden {days} Tage nach der letzten Bearbeitung aus diesem Browser gelöscht."
-        },
-        "batch": {
-            "selectAll": "Alle PDFs auswählen",
-            "select": "{name} auswählen",
-            "selected": "{count} ausgewählt",
-            "download": "Markiertes PDF herunterladen | Markierte PDFs herunterladen",
-            "clear": "Auswahl aufheben",
-            "done": "Markiertes PDF heruntergeladen | {count} markierte PDFs heruntergeladen",
-            "partlyFailed": "{count} markiertes PDF konnte nicht erstellt werden | {count} markierte PDFs konnten nicht erstellt werden",
-            "failed": "Die markierten PDFs konnten nicht heruntergeladen werden"
         }
     },
     "new": {
