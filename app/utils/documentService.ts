@@ -1,5 +1,8 @@
 import { v4 as uuidv4 } from "uuid";
-import type { PdfAnnotationsResult } from "#shared/types/redactTypes";
+import type {
+    PdfAnnotationsResult,
+    TableRedactResult,
+} from "#shared/types/redactTypes";
 import { db } from "~/stores/db";
 import {
     type NewDocument,
@@ -186,6 +189,70 @@ export function getDocumentService() {
     }
 
     /**
+     * Replaces the detections of a table review with what the API found in
+     * the picked columns.
+     *
+     * A detection keeps its cell, its offsets counting within the cell's text.
+     * The blacklist applies to the free-text columns only: a column given an
+     * entity type was declared that entity, value by value, by the reader.
+     */
+    async function replaceTableDetections(
+        documentId: string,
+        result: TableRedactResult,
+        blacklist: string[] = [],
+    ): Promise<number> {
+        const terms = blacklist
+            .map((term) => term.trim().toLowerCase())
+            .filter(Boolean);
+        const whole = new Set(
+            result.columns
+                .filter((column) => column.entity !== null)
+                .map((column) => `${column.sheet}:${column.index}`),
+        );
+
+        const entities = result.entities.map((entity) => ({
+            ...entity,
+            cell: {
+                sheet: entity.sheet,
+                row: entity.row,
+                column: entity.column,
+                whole: whole.has(`${entity.sheet}:${entity.column}`),
+            },
+        }));
+        const kept = entities.filter(
+            ({ cell, text }) =>
+                cell.whole ||
+                !terms.some((term) => text.toLowerCase().includes(term)),
+        );
+
+        const labels = Map.groupBy(kept, (entity) => entity.label);
+        const detections = [...labels.values()].flatMap((items) =>
+            numberEntities(items).map((entity) =>
+                StoredDetectionSchema.parse({
+                    id: `${documentId}:${entity.sheet}:${entity.row}:${entity.column}:${entity.label}:${entity.start}`,
+                    documentId,
+                    label: entity.label,
+                    occurrenceIndex: entity.occurrenceIndex,
+                    subjectIndex: entity.subjectIndex,
+                    text: entity.text,
+                    start: entity.start,
+                    end: entity.end,
+                    confidence: entity.confidence,
+                    state: "redacted",
+                    cell: entity.cell,
+                }),
+            ),
+        );
+
+        await db.transaction("rw", db.detections, async () => {
+            await db.detections.where("documentId").equals(documentId).delete();
+            await db.detections.bulkAdd(detections);
+        });
+
+        return detections.length;
+    }
+
+    /**
      * Deletes documents untouched for longer than the retention period.
      *
      * @returns How many documents were removed.
@@ -232,6 +299,7 @@ export function getDocumentService() {
         getDetections,
         replaceDetections,
         replaceMarks,
+        replaceTableDetections,
         cleanupOldDocuments,
     };
 }
