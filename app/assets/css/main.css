@@ -36,3 +36,12 @@
     --width-workspace-nav: 12.25rem;
     --width-entities-column: 22.5rem;
 }
+
+/* The ring on the selected detection, set by useSelectionMark. Global, since
+   the marks in the text preview are rendered by another component and the
+   table review uses the same ring. It sits on the mark's own border: offset
+   out from something this small reads as a second, looser box. */
+.detection-mark.is-selected {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: -1px;
+}

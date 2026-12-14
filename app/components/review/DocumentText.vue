@@ -163,14 +163,3 @@ useEventListener(scroller, "click", (event: MouseEvent) => {
         @remove-detection="(id) => emit('removeDetection', id)"
     />
 </template>
-
-<style>
-/* Unscoped: the ring is applied by hand to a mark that, in the preview, was
-   rendered as markdown by another component and a scoped selector never
-   reaches. It sits on the mark's own border rather than outside it — offset
-   out from something this small reads as a second, looser box. */
-.detection-mark.is-selected {
-    outline: 2px solid var(--ui-primary);
-    outline-offset: -1px;
-}
-</style>
