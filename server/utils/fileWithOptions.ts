@@ -5,7 +5,7 @@ import type { H3Event } from "h3";
  *
  * Every file route of the API takes this pair: the file, and the settings as
  * one JSON string beside it, sent as a file part since the API caps plain
- * form fields at 1 MB.
+ * form fields at 1 MB. Options that come as a file, gzipped, go on as they are.
  */
 export async function fileWithOptions(event: H3Event): Promise<FormData> {
     const inputFormData = await readFormData(event);
@@ -18,7 +18,7 @@ export async function fileWithOptions(event: H3Event): Promise<FormData> {
             statusMessage: "File is required and must be a valid file",
         });
     }
-    if (typeof options !== "string") {
+    if (!options) {
         throw createError({
             statusCode: 400,
             statusMessage: "Options are required and must be JSON encoded",
@@ -27,10 +27,14 @@ export async function fileWithOptions(event: H3Event): Promise<FormData> {
 
     const formData = new FormData();
     formData.append("file", file, file.name);
-    formData.append(
-        "options",
-        new Blob([options], { type: "application/json" }),
-        "options.json",
-    );
+    if (options instanceof File) {
+        formData.append("options", options, options.name);
+    } else {
+        formData.append(
+            "options",
+            new Blob([options], { type: "application/json" }),
+            "options.json",
+        );
+    }
     return formData;
 }

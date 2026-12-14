@@ -23,10 +23,10 @@ export function describeError(error: unknown): Record<string, string | number> {
     // with and the body that travelled with it.
     const { message, name, cause, statusCode, data } = error as Error & {
         statusCode?: number;
-        data?: { errorId?: unknown; debugMessage?: unknown };
+        data?: { errorId?: unknown; debugMessage?: unknown; message?: unknown };
     };
 
-    const debugMessage = data?.debugMessage;
+    const debugMessage = data?.debugMessage ?? data?.message;
 
     return {
         error: message,

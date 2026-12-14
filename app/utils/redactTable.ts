@@ -7,16 +7,24 @@ import {
 import type { StoredDocument } from "~/types/storedDocument";
 import type { TaskStateListener } from "~/utils/apiTask";
 
-/** Posts a table file with its options to one of the table routes. */
-function postTable(
+/**
+ * Posts a table file with its options to one of the table routes. The options
+ * go gzipped, since the cells of a large table come to many megabytes of text.
+ */
+async function postTable(
     route: string,
     file: Blob,
     name: string,
     options: object,
 ): Promise<unknown> {
+    const gzipped = await new Response(
+        new Blob([JSON.stringify(options)])
+            .stream()
+            .pipeThrough(new CompressionStream("gzip")),
+    ).blob();
     const formData = new FormData();
     formData.append("file", file, name);
-    formData.append("options", JSON.stringify(options));
+    formData.append("options", gzipped, "options.json.gz");
     return $fetch<unknown>(route, {
         method: "POST",
         body: formData,
