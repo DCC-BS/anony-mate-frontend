@@ -12,5 +12,5 @@ export function downloadBlob(content: Blob, filename: string): void {
     anchor.download = filename;
     anchor.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }

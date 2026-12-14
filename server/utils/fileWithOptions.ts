@@ -4,7 +4,8 @@ import type { H3Event } from "h3";
  * Reads an upload and its JSON-encoded `options` part, to send on as they came.
  *
  * Every file route of the API takes this pair: the file, and the settings as
- * one JSON string beside it.
+ * one JSON string beside it, sent as a file part since the API caps plain
+ * form fields at 1 MB.
  */
 export async function fileWithOptions(event: H3Event): Promise<FormData> {
     const inputFormData = await readFormData(event);
@@ -26,6 +27,10 @@ export async function fileWithOptions(event: H3Event): Promise<FormData> {
 
     const formData = new FormData();
     formData.append("file", file, file.name);
-    formData.append("options", options);
+    formData.append(
+        "options",
+        new Blob([options], { type: "application/json" }),
+        "options.json",
+    );
     return formData;
 }
