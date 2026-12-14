@@ -84,11 +84,15 @@ export function redactTable(
     );
 }
 
-/** The new text of one cell, to write into the file. */
-export interface TableCellText {
+/** Where a cell stands in a table file. */
+export interface TableCellPosition {
     sheet: string;
     row: number;
     column: number;
+}
+
+/** The new text of one cell, to write into the file. */
+export interface TableCellText extends TableCellPosition {
     text: string;
 }
 

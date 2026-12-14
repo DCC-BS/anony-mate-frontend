@@ -7,8 +7,9 @@
  * click on a detection in the list turns to its sheet and page.
  */
 import { useEventListener } from "@vueuse/core";
-import type { DocumentView } from "~/composables/useDocumentReview";
+import type { DocumentView, ReviewTool } from "~/composables/useDocumentReview";
 import type { DetectionState, StoredDetection, StoredDocument } from "~/types/storedDocument";
+import type { TableCellPosition } from "~/utils/redactTable";
 
 /** Rows per page: enough to scan, few enough to draw at once. */
 const PAGE_SIZE = 100;
@@ -21,6 +22,8 @@ const props = defineProps<{
     replacements: Record<string, string>;
     selectedId?: string;
     labels: string[];
+    tool?: ReviewTool;
+    markerLabel?: string;
 }>();
 
 const emit = defineEmits<{
@@ -29,10 +32,13 @@ const emit = defineEmits<{
     setAllOccurrences: [text: string, state: DetectionState];
     relabel: [id: string, label: string];
     removeDetection: [id: string];
+    annotate: [cell: TableCellPosition, start: number, end: number, text: string];
 }>();
 
 const { t } = useI18n();
 const { entityName } = useEntityName();
+const { getEntityColor } = useEntityColor();
+const { nib, eraser } = useMarkerCursor(() => getEntityColor(props.markerLabel ?? "").solid);
 
 const scroller = useTemplateRef<HTMLElement>("scroller");
 const menu = useTemplateRef("menu");
@@ -103,8 +109,33 @@ useSelectionMark(
     () => `${props.view}:${activeSheet.value}:${page.value}:${onlyFound.value}`,
 );
 
+useMarkSelection(
+    scroller,
+    () => [],
+    () => props.view === "editor" && props.tool === "mark",
+    (start, end, text, element) =>
+        emit("annotate", cellOf(element), start, end, text),
+    (element) => {
+        const { row, column } = cellOf(element);
+        const text = sheetColumns.value.find((entry) => entry.index === column)?.values[row - 1] ?? "";
+        return { page: 1, start: 0, end: text.length, text, detections: [] };
+    },
+);
+
+function cellOf(element: HTMLElement): TableCellPosition {
+    return {
+        sheet: activeSheet.value ?? "",
+        row: Number(element.dataset.row),
+        column: Number(element.dataset.column),
+    };
+}
+
 /** A click on a detection selects it, or lets it go if it was selected. */
 function onDetectionClick(detection: StoredDetection): void {
+    if (props.tool === "erase") {
+        emit("removeDetection", detection.id);
+        return;
+    }
     emit("select", detection.id === props.selectedId ? undefined : detection.id);
 }
 
@@ -132,7 +163,11 @@ useEventListener(scroller, "click", (event: MouseEvent) => {
             </span>
         </div>
 
-        <div ref="scroller" class="min-h-0 flex-1 overflow-auto bg-default">
+        <div
+            ref="scroller"
+            class="min-h-0 flex-1 overflow-auto bg-default"
+            :style="props.view === 'editor' && props.tool === 'mark' ? { cursor: nib } : undefined"
+        >
             <table class="w-full border-separate border-spacing-0 text-sm">
                 <thead class="sticky top-0 z-10 bg-elevated">
                     <tr>
@@ -172,6 +207,9 @@ useEventListener(scroller, "click", (event: MouseEvent) => {
                             v-for="column in sheetColumns"
                             :key="column.index"
                             class="border-b border-l border-default px-3 py-2 leading-relaxed"
+                            data-page-start="0"
+                            :data-row="row"
+                            :data-column="column.index"
                         >
                             <TableCell
                                 :text="column.values[row - 1] ?? ''"
@@ -179,6 +217,9 @@ useEventListener(scroller, "click", (event: MouseEvent) => {
                                 :view="props.view"
                                 :blackout="props.blackout"
                                 :replacements="props.replacements"
+                                :tool="props.tool"
+                                :nib="nib"
+                                :eraser="eraser"
                                 @select="onDetectionClick"
                                 @menu="(event, detection) => menu?.openAt(event, detection)"
                             />

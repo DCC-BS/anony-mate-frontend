@@ -3,7 +3,7 @@
  * The review of a table: editor and preview as in the text review, the
  * columns to change, and the export into the table file.
  */
-import type { DocumentView } from "~/composables/useDocumentReview";
+import type { DocumentView, ReviewTool } from "~/composables/useDocumentReview";
 import type { TableExportFormat } from "~/utils/redactTable";
 
 const props = defineProps<{
@@ -14,6 +14,7 @@ const props = defineProps<{
     /** While the table is out at the API or its file is being written. */
     busy?: boolean;
     exporting?: boolean;
+    labels: string[];
 }>();
 
 const emit = defineEmits<{
@@ -23,6 +24,8 @@ const emit = defineEmits<{
 
 const view = defineModel<DocumentView>("view", { default: "editor" });
 const blackout = defineModel<boolean>("blackout", { default: false });
+const tool = defineModel<ReviewTool>("tool", { default: "select" });
+const markerLabel = defineModel<string>("markerLabel", { default: "" });
 
 const { t } = useI18n();
 const { canUndo, canRedo, undo, redo } = useCommandHistory();
@@ -71,13 +74,19 @@ const formats = computed(() => [
                 v-model="blackout"
                 class="whitespace-nowrap"
             />
-            <UndoRedoButtons
-                v-else
-                :can-undo="canUndo"
-                :can-redo="canRedo"
-                @undo="undo"
-                @redo="redo"
-            />
+            <template v-else>
+                <UndoRedoButtons
+                    :can-undo="canUndo"
+                    :can-redo="canRedo"
+                    @undo="undo"
+                    @redo="redo"
+                />
+                <ReviewMarkerControls
+                    v-model:tool="tool"
+                    v-model:marker-label="markerLabel"
+                    :labels="props.labels"
+                />
+            </template>
             <UButton
                 variant="soft"
                 color="neutral"

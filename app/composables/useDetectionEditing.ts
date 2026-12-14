@@ -85,6 +85,7 @@ export function useDetectionEditing(
      * @param start - Character offset the mention starts at.
      * @param end - Character offset it ends at.
      * @param text - The marked words.
+     * @param cell - The table cell the words stand in.
      */
     function addDetection(
         all: StoredDetection[],
@@ -92,8 +93,9 @@ export function useDetectionEditing(
         start: number,
         end: number,
         text: string,
+        cell?: StoredDetection["cell"],
     ): Promise<void> {
-        const id = `${toValue(documentId)}:${label}:${start}`;
+        const id = detectionId(toValue(documentId), label, start, cell);
         const existing = all.find((detection) => detection.id === id);
         const marked = StoredDetectionSchema.parse({
             ...(existing ?? {}),
@@ -105,6 +107,7 @@ export function useDetectionEditing(
             end,
             confidence: 1,
             state: "redacted",
+            cell,
         });
 
         // Words the reader un-redacted keep their row, so marking them again is
@@ -141,7 +144,7 @@ export function useDetectionEditing(
             0,
         );
         const marked = StoredDetectionSchema.parse({
-            id: `${toValue(documentId)}:${label}:${start}`,
+            id: detectionId(toValue(documentId), label, start),
             documentId: toValue(documentId),
             label,
             text,
@@ -196,7 +199,12 @@ export function useDetectionEditing(
             [
                 StoredDetectionSchema.parse({
                     ...detection,
-                    id: `${toValue(documentId)}:${label}:${detection.start}`,
+                    id: detectionId(
+                        toValue(documentId),
+                        label,
+                        detection.start,
+                        detection.cell,
+                    ),
                     label,
                 }),
             ],

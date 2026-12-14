@@ -3,7 +3,8 @@
  * A table document, whichever step it is at: its columns to pick, the picked
  * columns being scanned, or the review of what was found in them.
  */
-import type { DocumentView } from "~/composables/useDocumentReview";
+import type { DocumentView, ReviewTool } from "~/composables/useDocumentReview";
+import type { TableCellPosition } from "~/utils/redactTable";
 
 const props = defineProps<{ documentId: string }>();
 
@@ -26,6 +27,7 @@ const {
     relabel,
     renameDetection,
     removeDetection,
+    addDetection,
 } = useDocumentReview(() => props.documentId);
 
 const { updateDocument } = getDocumentService();
@@ -33,6 +35,8 @@ const { scanProgress, queuePositions } = useDocumentQueue();
 
 const view = ref<DocumentView>("editor");
 const blackout = ref(false);
+const tool = ref<ReviewTool>("select");
+const markerLabel = ref("");
 
 const { selectedId, selectDetection } = useReviewNavigation(
     detections,
@@ -61,6 +65,18 @@ const queuePosition = computed(() => queuePositions.value[props.documentId] ?? n
 
 const availableLabels = computed(() => Object.keys(storedDocument.value?.entityTypes ?? {}));
 
+watchEffect(() => {
+    if (!markerLabel.value && availableLabels.value.length) {
+        markerLabel.value = availableLabels.value[0] as string;
+    }
+});
+
+function annotate(cell: TableCellPosition, start: number, end: number, text: string): Promise<void> | undefined {
+    if (markerLabel.value) {
+        return addDetection(markerLabel.value, start, end, text, { ...cell, whole: false });
+    }
+}
+
 const { exportTable, isExporting } = useTableExport(storedDocument, detections, replacements, blackout);
 
 /** Back to the columns: what was found stays until the table is scanned again. */
@@ -84,6 +100,9 @@ function selectFromTable(id: string | undefined): void {
             <TableHeader
                 v-model:view="view"
                 v-model:blackout="blackout"
+                v-model:tool="tool"
+                v-model:marker-label="markerLabel"
+                :labels="availableLabels"
                 :document-id="props.documentId"
                 :name="storedDocument.name"
                 :counts="counts"
@@ -129,7 +148,10 @@ function selectFromTable(id: string | undefined): void {
                     :replacements="replacements"
                     :selected-id="selectedId"
                     :labels="availableLabels"
+                    :tool="tool"
+                    :marker-label="markerLabel"
                     @select="selectFromTable"
+                    @annotate="annotate"
                     @set-state="setState"
                     @set-all-occurrences="setAllOccurrences"
                     @relabel="relabel"

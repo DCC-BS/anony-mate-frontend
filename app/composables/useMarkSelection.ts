@@ -13,13 +13,23 @@ import type { DocumentPage } from "~/composables/useDocumentPages";
  * @param scroller - The pane to watch for a finished selection.
  * @param slices - The document's pages, to read the real text from.
  * @param enabled - Whether marking is on.
- * @param onMark - Called with the document offsets and the words they hold.
+ * @param onMark - Called with the document offsets, the words and the page element.
+ * @param pageOf - Finds the page an element stands for.
  */
 export function useMarkSelection(
     scroller: Ref<HTMLElement | null>,
     slices: MaybeRefOrGetter<DocumentPage[]>,
     enabled: MaybeRefOrGetter<boolean | undefined>,
-    onMark: (start: number, end: number, text: string) => void,
+    onMark: (
+        start: number,
+        end: number,
+        text: string,
+        page: HTMLElement,
+    ) => void,
+    pageOf: (element: HTMLElement) => DocumentPage | undefined = (element) =>
+        toValue(slices).find(
+            (slice) => slice.start === Number(element.dataset.pageStart),
+        ),
 ) {
     useEventListener(scroller, "mouseup", () => mark());
 
@@ -44,9 +54,7 @@ export function useMarkSelection(
             return;
         }
 
-        const page = toValue(slices).find(
-            (slice) => slice.start === Number(from.page.dataset.pageStart),
-        );
+        const page = pageOf(from.page);
         if (!page) {
             return;
         }
@@ -59,7 +67,7 @@ export function useMarkSelection(
 
         const start =
             page.start + from.offset + (raw.length - raw.trimStart().length);
-        onMark(start, start + text.length, text);
+        onMark(start, start + text.length, text, from.page);
         selection?.removeAllRanges();
     }
 }

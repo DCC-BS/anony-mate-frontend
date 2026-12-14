@@ -11,6 +11,7 @@ import {
     type StoredDocument,
     StoredDocumentSchema,
 } from "~/types/storedDocument";
+import { detectionId } from "~/utils/detectionId";
 import { numberEntities } from "~/utils/detectionNumbering";
 
 /**
@@ -112,7 +113,7 @@ export function getDocumentService() {
                     .flatMap((entity) => tidyEntitySpan(entity) ?? []),
             ).map((entity) =>
                 StoredDetectionSchema.parse({
-                    id: `${documentId}:${label}:${entity.start}`,
+                    id: detectionId(documentId, label, entity.start),
                     documentId,
                     label,
                     occurrenceIndex: entity.occurrenceIndex,
@@ -164,7 +165,7 @@ export function getDocumentService() {
 
         const marks = numbered.map((entity) =>
             StoredDetectionSchema.parse({
-                id: `${documentId}:${entity.label}:${entity.start}`,
+                id: detectionId(documentId, entity.label, entity.start),
                 documentId,
                 label: entity.label,
                 occurrenceIndex: entity.occurrenceIndex,
@@ -229,7 +230,12 @@ export function getDocumentService() {
         const detections = [...labels.values()].flatMap((items) =>
             numberEntities(items).map((entity) =>
                 StoredDetectionSchema.parse({
-                    id: `${documentId}:${entity.sheet}:${entity.row}:${entity.column}:${entity.label}:${entity.start}`,
+                    id: detectionId(
+                        documentId,
+                        entity.label,
+                        entity.start,
+                        entity.cell,
+                    ),
                     documentId,
                     label: entity.label,
                     occurrenceIndex: entity.occurrenceIndex,

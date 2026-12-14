@@ -91,11 +91,19 @@ export function useDocumentReview(documentId: MaybeRefOrGetter<string>) {
         start: number,
         end: number,
         text: string,
+        cell?: StoredDetection["cell"],
     ): Promise<void> {
         // Over every detection, not only the ones above the confidence the
         // review is showing: marking words that carry a filtered-out detection
         // must revive that row rather than collide with it.
-        return recordDetection(allDetections.value, label, start, end, text);
+        return recordDetection(
+            allDetections.value,
+            label,
+            start,
+            end,
+            text,
+            cell,
+        );
     }
 
     /** Records a mark the reader drew by hand on a PDF page. */

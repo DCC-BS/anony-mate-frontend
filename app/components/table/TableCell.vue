@@ -4,7 +4,7 @@
  * marked as in the text review's editor, or written as the export will write
  * it in the preview.
  */
-import type { DocumentView } from "~/composables/useDocumentReview";
+import type { DocumentView, ReviewTool } from "~/composables/useDocumentReview";
 import type { StoredDetection } from "~/types/storedDocument";
 
 const props = defineProps<{
@@ -13,6 +13,9 @@ const props = defineProps<{
     view: DocumentView;
     blackout?: boolean;
     replacements: Record<string, string>;
+    tool?: ReviewTool;
+    nib?: string;
+    eraser?: string;
 }>();
 
 const emit = defineEmits<{
@@ -54,6 +57,9 @@ const written = computed(() =>
         v-if="props.view === 'editor' && props.detections.length"
         :page="page"
         :replacements="props.replacements"
+        :tool="props.tool"
+        :nib="props.nib"
+        :eraser="props.eraser"
         @select="emit('select', $event)"
         @menu="(event, detection) => emit('menu', event, detection)"
     />
@@ -69,5 +75,6 @@ const written = computed(() =>
             >{{ part.written }}</span>
         </template>
     </div>
+    <div v-else-if="props.view === 'editor'" class="whitespace-pre-wrap wrap-break-word"><span data-offset="0">{{ props.text }}</span></div>
     <div v-else class="whitespace-pre-wrap wrap-break-word">{{ props.text }}</div>
 </template>
