@@ -30,6 +30,10 @@ const visibleDocuments = computed(() => {
 });
 
 const hasDocuments = computed(() => documents.value.length > 0);
+
+const waiting = computed(() =>
+    documents.value.filter((document) => document.status === "setup").reverse()
+);
 </script>
 
 <template>
@@ -55,6 +59,22 @@ const hasDocuments = computed(() => documents.value.length > 0);
             </div>
             <UProgress :model-value="progress" />
         </UCard>
+
+        <UAlert
+            v-if="waiting.length"
+            icon="i-lucide-mouse-pointer-click"
+            color="warning"
+            variant="subtle"
+            :title="t('documents.waiting.title', waiting.length)"
+            :description="t('documents.waiting.description')"
+            :actions="[{
+                label: t('documents.waiting.open'),
+                color: 'warning',
+                trailingIcon: 'i-lucide-arrow-right',
+                to: localePath(`/documents/${waiting[0]?.id}`)
+            }]"
+            orientation="horizontal"
+        />
 
         <!-- Client only: the dismissed state lives in localStorage, which the server cannot read -->
         <ClientOnly>

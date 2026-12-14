@@ -114,6 +114,13 @@ function downloadMarked(document: StoredDocument): void {
                         </template>
                     </span>
                     <span
+                        v-if="document.status === 'setup'"
+                        class="mt-0.5 flex items-center gap-1 text-xs font-medium text-warning"
+                    >
+                        <UIcon name="i-lucide-arrow-right" class="size-3.5 flex-none" />
+                        {{ t("documents.setupHint") }}
+                    </span>
+                    <span
                         v-if="expiresSoon(document)"
                         class="mt-0.5 flex items-center gap-1 text-xs text-warning"
                         :title="t('documents.retention.hint', { days: retentionDays })"

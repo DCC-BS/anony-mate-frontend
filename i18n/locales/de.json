@@ -122,7 +122,7 @@
             "queued": "Wartet ({position}.)",
             "marked": "PDF markiert (Kofax)",
             "redactingProgress": "Wird geprüft ({percent} %)",
-            "setup": "Spalten wählen"
+            "setup": "Aktion nötig"
         },
         "search": "Dokument suchen…",
         "noMatches": "Keine Treffer.",
@@ -131,6 +131,12 @@
             "description": "Ihre Dokumente liegen nur in diesem Browser. AnonyMate löscht ein Dokument automatisch, wenn es {days} Tage lang nicht bearbeitet wurde.",
             "expires": "Wird heute gelöscht | Wird innert 24 Stunden gelöscht | Wird in {n} Tagen gelöscht",
             "hint": "Dokumente werden {days} Tage nach der letzten Bearbeitung aus diesem Browser gelöscht."
+        },
+        "setupHint": "Öffnen und Spalten wählen",
+        "waiting": {
+            "title": "Eine Tabelle wartet auf Sie | {n} Tabellen warten auf Sie",
+            "description": "AnonyMate anonymisiert eine Tabelle erst, wenn Sie die Spalten gewählt haben.",
+            "open": "Spalten wählen"
         }
     },
     "new": {

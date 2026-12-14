@@ -122,7 +122,7 @@
             "queued": "Queued (#{position})",
             "marked": "PDF marked (Kofax)",
             "redactingProgress": "Detecting ({percent}%)",
-            "setup": "Pick columns"
+            "setup": "Action needed"
         },
         "search": "Search documents…",
         "noMatches": "No matches.",
@@ -131,6 +131,12 @@
             "description": "Your documents are kept in this browser only. AnonyMate deletes a document automatically once it has not been edited for {days} days.",
             "expires": "Deleted today | Deleted within 24 hours | Deleted in {n} days",
             "hint": "Documents are deleted from this browser {days} days after their last edit."
+        },
+        "setupHint": "Open it and pick the columns",
+        "waiting": {
+            "title": "A table is waiting for you | {n} tables are waiting for you",
+            "description": "AnonyMate anonymises a table only once you have picked its columns.",
+            "open": "Pick columns"
         }
     },
     "new": {

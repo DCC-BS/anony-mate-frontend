@@ -25,7 +25,7 @@ const presentation = computed(
             converting: { color: "info" as const, icon: "i-lucide-file-cog" },
             // Waits on the reader, not on the API: the one status that asks
             // for something, so it stands out from the ones that pass.
-            setup: { color: "warning" as const, icon: "i-lucide-columns-3" },
+            setup: { color: "warning" as const, icon: "i-lucide-mouse-pointer-click" },
             redacting: { color: "info" as const, icon: "i-lucide-scan-text" },
             ready: { color: "success" as const, icon: "i-lucide-check" },
             failed: { color: "error" as const, icon: "i-lucide-circle-alert" }
@@ -63,7 +63,7 @@ const label = computed(() => {
 
 <template>
     <UBadge
-        variant="subtle"
+        :variant="status === 'setup' ? 'solid' : 'subtle'"
         size="sm"
         :color="presentation.color"
         :icon="isMarked ? 'i-lucide-file-check' : presentation.icon"
