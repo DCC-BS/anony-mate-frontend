@@ -24,11 +24,8 @@ export function useDetectionCommands(documentId: MaybeRefOrGetter<string>) {
         await db.transaction("rw", db.detections, async () => {
             await db.detections.bulkDelete(gone);
             await db.detections.bulkPut(command.after.map(plain));
+            await renumber(command.documentId, command.labels);
         });
-
-        for (const label of command.labels) {
-            await renumber(command.documentId, label);
-        }
     });
 
     /** Records an edit, and puts it on the history so it can be undone. */
@@ -55,20 +52,33 @@ function plain(detection: StoredDetection): StoredDetection {
 }
 
 /**
- * Renumbers one label's detections in document order.
+ * Renumbers the given labels' detections in document order.
  *
  * A detection's number is its place among its kind, so it is derived from the
  * whole set rather than stored when the row is written.
  */
-async function renumber(documentId: string, label: string): Promise<void> {
+async function renumber(documentId: string, labels: string[]): Promise<void> {
     const rows = await db.detections
         .where("documentId")
         .equals(documentId)
-        .and((detection) => detection.label === label)
         .toArray();
+    const byLabel = Map.groupBy(rows, (row) => row.label);
 
     // numberEntities sorts by position and returns whole rows, so its result
     // is what goes back — pairing it with the unsorted read by index would
     // write each row's numbers onto a different row.
-    await db.detections.bulkPut(numberEntities(rows) as StoredDetection[]);
+    const moved = labels.flatMap((label) => {
+        const group = byLabel.get(label) ?? [];
+        const before = new Map(group.map((row) => [row.id, row]));
+        return numberEntities(group).filter((row) => {
+            const old = before.get(row.id);
+            return (
+                old?.occurrenceIndex !== row.occurrenceIndex ||
+                old?.subjectIndex !== row.subjectIndex
+            );
+        });
+    });
+    if (moved.length) {
+        await db.detections.bulkPut(moved as StoredDetection[]);
+    }
 }

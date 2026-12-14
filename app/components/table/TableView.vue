@@ -54,16 +54,10 @@ watchEffect(() => {
 const sheetItems = computed(() => sheetNames.value.map((name) => ({ label: name, value: name })));
 const sheetColumns = computed(() => columns.value.filter((column) => column.sheet === activeSheet.value));
 
-/** The detections of each cell, by sheet, row and column. */
-const byCell = computed(() =>
-    Map.groupBy(
-        props.detections.filter((detection) => detection.cell),
-        ({ cell }) => cellKey(cell?.sheet ?? "", cell?.row ?? 0, cell?.column ?? 0),
-    ),
-);
+const cells = useCellDetections(() => props.detections);
 
 function detectionsOf(row: number, column: number): StoredDetection[] {
-    return byCell.value.get(cellKey(activeSheet.value ?? "", row, column)) ?? [];
+    return cells.detectionsOf(activeSheet.value ?? "", row, column);
 }
 
 /** Show only the rows something was found in. */
