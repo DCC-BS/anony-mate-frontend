@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPdf, markedPdfName } from "./uploadTypes";
+import { isPdf, isTable, markedPdfName } from "./uploadTypes";
 
 describe("isPdf", () => {
     it("takes the browser's type", () => {
@@ -26,5 +26,24 @@ describe("markedPdfName", () => {
 
     it("adds the extension to a name without one", () => {
         expect(markedPdfName("baugesuch")).toBe("baugesuch.markiert.pdf");
+    });
+});
+
+describe("isTable", () => {
+    it("takes the table formats by their name, whatever its case", () => {
+        for (const name of [
+            "a.csv",
+            "B.XLSX",
+            "c.xlsm",
+            "d.xls",
+            "e.parquet",
+        ]) {
+            expect(isTable({ name })).toBe(true);
+        }
+    });
+
+    it("leaves other files to conversion", () => {
+        expect(isTable({ name: "brief.docx" })).toBe(false);
+        expect(isTable({ name: "tabelle.csv.pdf" })).toBe(false);
     });
 });

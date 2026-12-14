@@ -154,6 +154,7 @@ export function useDocumentExport() {
     }
 
     return {
+        buildRedactedText,
         renderPage,
         exportAsMarkdown,
         exportAsText,

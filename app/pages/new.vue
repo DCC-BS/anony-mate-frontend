@@ -39,6 +39,8 @@ const uploadLabels = computed(() => ({
     description: t("new.dropHint")
 }));
 const pastedText = ref("");
+/** Staged table files: reviewed as tables, whatever output is chosen. */
+const stagedTables = computed(() => stagedFiles.value.filter(isTable).length);
 
 const tabItems = computed(() => [
     { label: t("new.tabs.files"), value: "files" as const },
@@ -55,13 +57,14 @@ const canStart = computed(
 
 /**
  * A staged non-PDF cannot be reviewed over the original — the marked-PDF
- * flow needs a PDF to mark. True while such a file sits in PDF mode.
+ * flow needs a PDF to mark. True while such a file sits in PDF mode. A table
+ * has a review of its own, whichever mode is set.
  */
 const pdfBlocked = computed(
     () =>
         markedPdf.value &&
         tab.value === "files" &&
-        stagedFiles.value.some((file) => !isPdf(file))
+        stagedFiles.value.some((file) => !isPdf(file) && !isTable(file))
 );
 
 /**
@@ -96,9 +99,11 @@ async function start() {
                     name: file.name,
                     text: "",
                     file,
-                    // A PDF is reviewed here over the original; any other
+                    // A PDF is reviewed here over the original, a table
+                    // cell by cell once its columns are picked; any other
                     // file is converted and reviewed as text.
-                    pdfReview: markedPdf.value && isPdf(file)
+                    pdfReview: markedPdf.value && isPdf(file),
+                    tableReview: isTable(file)
                 });
             }
             stagedFiles.value = [];
@@ -175,7 +180,11 @@ async function start() {
                 </UCard>
 
                 <UCard v-if="tab === 'files'" id="output-select" :ui="{ body: 'sm:p-5 p-4' }">
-                    <NewOutputSelect v-model="markedPdf" />
+                    <NewOutputSelect
+                        v-model="markedPdf"
+                        :tables="stagedTables"
+                        :others="stagedFiles.length - stagedTables"
+                    />
                 </UCard>
 
                 <p

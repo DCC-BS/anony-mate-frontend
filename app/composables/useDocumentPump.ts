@@ -1,5 +1,6 @@
 import { db } from "~/stores/db";
 import type { StoredDocument } from "~/types/storedDocument";
+import type { TaskStateListener } from "~/utils/apiTask";
 import { scanUploadedPdf } from "~/utils/redactDocument";
 
 /**
@@ -18,8 +19,12 @@ export function useDocumentPump(
     queuePositions: Ref<Record<string, number | null>>,
     scanProgress: Ref<Record<string, number | null>>,
 ) {
-    const { updateDocument, replaceDetections, replaceMarks } =
-        getDocumentService();
+    const {
+        updateDocument,
+        replaceDetections,
+        replaceMarks,
+        replaceTableDetections,
+    } = getDocumentService();
     const logger = useLogger();
     const { t } = useI18n();
 
@@ -76,6 +81,10 @@ export function useDocumentPump(
         try {
             if (document.pdfReview && document.file) {
                 await scanPdf(document);
+                return;
+            }
+            if (document.tableReview) {
+                await processTable(document);
                 return;
             }
 
@@ -136,6 +145,48 @@ export function useDocumentPump(
                     ([page, [width, height]]) => [page, { width, height }],
                 ),
             ),
+            detectionCount,
+        });
+    }
+
+    /**
+     * Takes a table one step further: a table not read yet is read and waits
+     * for the reader to pick its columns; one with its columns picked has them
+     * scanned for the review.
+     *
+     * The upload stays on the document: each step sends it again, and the
+     * reviewed cells are written back into it on export.
+     */
+    async function processTable(document: StoredDocument): Promise<void> {
+        const onState: TaskStateListener = ({ progress, queuePosition }) => {
+            queuePositions.value[document.id] = queuePosition;
+            scanProgress.value[document.id] = progress;
+        };
+
+        if (!document.table?.picked.length) {
+            await updateDocument(document.id, { status: "converting" });
+            const layout = await readTableLayout(
+                document,
+                document.table?.delimiter ?? null,
+                onState,
+            );
+            await updateDocument(document.id, {
+                status: "setup",
+                table: { ...layout, picked: [], columns: [] },
+            });
+            return;
+        }
+
+        await updateDocument(document.id, { status: "redacting" });
+        const result = await redactTable(document, onState);
+        const detectionCount = await replaceTableDetections(
+            document.id,
+            result,
+            document.blacklist,
+        );
+        await updateDocument(document.id, {
+            status: "ready",
+            table: { ...document.table, columns: result.columns },
             detectionCount,
         });
     }

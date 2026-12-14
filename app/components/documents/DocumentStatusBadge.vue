@@ -23,6 +23,9 @@ const presentation = computed(
         ({
             staged: { color: "neutral" as const, icon: "i-lucide-clock" },
             converting: { color: "info" as const, icon: "i-lucide-file-cog" },
+            // Waits on the reader, not on the API: the one status that asks
+            // for something, so it stands out from the ones that pass.
+            setup: { color: "warning" as const, icon: "i-lucide-columns-3" },
             redacting: { color: "info" as const, icon: "i-lucide-scan-text" },
             ready: { color: "success" as const, icon: "i-lucide-check" },
             failed: { color: "error" as const, icon: "i-lucide-circle-alert" }

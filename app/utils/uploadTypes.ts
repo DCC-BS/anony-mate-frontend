@@ -1,6 +1,17 @@
-/** File types the backend accepts (mirrors validate_mimetype in the API). */
-export const UPLOAD_ACCEPT =
-    ".pdf,.docx,.pptx,.xlsx,.csv,.html,.adoc,.md,.txt,.png,.jpg,.jpeg,.tiff,.bmp,.gif,.webp";
+/** Table files: read as tables and reviewed cell by cell, not converted to text. */
+export const TABLE_SUFFIXES = [".csv", ".xlsx", ".xlsm", ".xls", ".parquet"];
+
+/** File types the backend accepts (mirrors validate_mimetype and the table formats in the API). */
+export const UPLOAD_ACCEPT = [
+    ".pdf,.docx,.pptx,.html,.adoc,.md,.txt,.png,.jpg,.jpeg,.tiff,.bmp,.gif,.webp",
+    ...TABLE_SUFFIXES,
+].join(",");
+
+/** Whether a file is a table, judged by its name: browsers give CSV and Parquet no reliable type. */
+export function isTable(file: { name?: string }): boolean {
+    const name = (file.name ?? "").toLowerCase();
+    return TABLE_SUFFIXES.some((suffix) => name.endsWith(suffix));
+}
 
 /**
  * Whether a file is a PDF, the only kind that can come back marked for

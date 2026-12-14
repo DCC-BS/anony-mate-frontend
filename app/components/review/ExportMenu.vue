@@ -1,6 +1,20 @@
 <script lang="ts" setup>
+/** A file the review can be exported to. */
+interface ExportFormat {
+    format: string;
+    icon: string;
+    label: string;
+}
+
+const props = defineProps<{
+    /** The files on offer; the text review's by default. */
+    formats?: ExportFormat[];
+    /** While an export is being written. */
+    loading?: boolean;
+}>();
+
 const emit = defineEmits<{
-    export: [format: "markdown" | "text" | "docx" | "clipboard"];
+    export: [format: string];
 }>();
 
 /** Write redactions as black bars rather than as their placeholder. */
@@ -8,13 +22,15 @@ const blackout = defineModel<boolean>("blackout", { default: false });
 
 const { t } = useI18n();
 
-const formats = [
-    { format: "clipboard" as const, icon: "i-lucide-clipboard" },
-    { format: "markdown" as const, icon: "i-lucide-file-text" },
-    { format: "text" as const, icon: "i-lucide-file" },
-    { format: "docx" as const, icon: "i-lucide-file-type" }
-];
-
+const textFormats = computed<ExportFormat[]>(() =>
+    [
+        { format: "clipboard", icon: "i-lucide-clipboard" },
+        { format: "markdown", icon: "i-lucide-file-text" },
+        { format: "text", icon: "i-lucide-file" },
+        { format: "docx", icon: "i-lucide-file-type" }
+    ].map((entry) => ({ ...entry, label: t(`export.formats.${entry.format}`) }))
+);
+const formats = computed(() => props.formats ?? textFormats.value);
 </script>
 
 <template>
@@ -22,6 +38,7 @@ const formats = [
         <UButton
             icon="i-lucide-download"
             trailing-icon="i-lucide-chevron-down"
+            :loading="props.loading"
         >
             {{ t("export.export") }}
         </UButton>
@@ -71,7 +88,7 @@ const formats = [
                     color="neutral"
                     class="justify-start"
                     :icon="entry.icon"
-                    :label="t(`export.formats.${entry.format}`)"
+                    :label="entry.label"
                     @click="emit('export', entry.format)"
                 />
 

@@ -30,7 +30,8 @@ type StepOptions = Pick<OnboardingStep, "element"> &
  * It walks the document list, the upload page and the entity settings. On the
  * upload page it explains the two outputs side by side, since they work
  * differently: text reviewed here as new text, or the original PDF with the
- * findings marked on it, reviewed here and applied in a PDF editor.
+ * findings marked on it, reviewed here and applied in a PDF editor. Tables
+ * take neither output; a step of their own says how they are worked.
  *
  * @returns The tour to hand to the orchestrator's `onboarding-builder` prop.
  */
@@ -174,6 +175,11 @@ export function useAnonymateTour(): AnonymateTour {
                 align: "start",
             }),
             step("outputPdfReview", {
+                element: "#output-select",
+                side: "left",
+                align: "start",
+            }),
+            step("tables", {
                 element: "#output-select",
                 side: "left",
                 align: "start",

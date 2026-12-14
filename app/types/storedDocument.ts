@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+    TableColumnChoiceSchema,
+    TableColumnValuesSchema,
+    TableLayoutSchema,
+} from "#shared/types/redactTypes";
 
 /**
  * Where a document stands in the client-owned pipeline. The API is stateless,
@@ -6,7 +11,8 @@ import { z } from "zod";
  */
 export const DocumentStatusSchema = z.enum([
     "staged", // queued, nothing sent yet
-    "converting", // uploaded file is at docling
+    "converting", // uploaded file is at docling, or a table file is being read
+    "setup", // table file read, waiting for the reader to pick its columns
     "redacting", // text is at the redact endpoint
     "ready", // detections stored, waiting for review
     "failed",
@@ -24,6 +30,19 @@ export const DetectionBoxSchema = z.object({
 });
 
 export type DetectionBox = z.infer<typeof DetectionBoxSchema>;
+
+/**
+ * A table file as far as it has come: its sheets and columns once read, the
+ * columns the reader picked, and their values once those were redacted.
+ */
+export const StoredTableSchema = TableLayoutSchema.extend({
+    /** The columns picked for redaction; empty until the reader has chosen. */
+    picked: z.array(TableColumnChoiceSchema).default([]),
+    /** The picked columns with their values, as the redaction read them. */
+    columns: z.array(TableColumnValuesSchema).default([]),
+});
+
+export type StoredTable = z.infer<typeof StoredTableSchema>;
 
 export const StoredDocumentSchema = z.object({
     id: z.string(),
@@ -54,6 +73,13 @@ export const StoredDocumentSchema = z.object({
      * it again.
      */
     pdfReview: z.boolean().default(false),
+    /**
+     * Whether the file is a table (CSV, Excel, Parquet) reviewed cell by cell
+     * here. The reader picks its columns once it is read; the original is
+     * kept, because the reviewed cells are written back into it on export.
+     */
+    tableReview: z.boolean().default(false),
+    table: StoredTableSchema.optional(),
     /** The marked PDF, once the API has returned it. */
     markedFile: z.instanceof(Blob).optional(),
     /** Width and height of each page in points, by 1-based page number. */
@@ -136,6 +162,19 @@ export const StoredDetectionSchema = z.object({
      * (solid) rather than as a mark on a picture (dashed).
      */
     manual: z.boolean().default(false),
+    /**
+     * The table cell the detection stands in; `start` and `end` then count
+     * within the cell's text. Set only on a table review's detections.
+     */
+    cell: z
+        .object({
+            sheet: z.string(),
+            row: z.int(),
+            column: z.int(),
+            /** The cell is replaced whole: its column was given an entity type. */
+            whole: z.boolean().default(false),
+        })
+        .optional(),
 });
 
 export type StoredDetection = z.infer<typeof StoredDetectionSchema>;

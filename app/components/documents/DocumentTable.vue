@@ -7,13 +7,6 @@ const props = defineProps<{
     scanProgress: Record<string, number | null>;
 }>();
 const emit = defineEmits<{ retry: [id: string]; remove: [id: string] }>();
-/** Ids of the documents ticked for a batch download. */
-const selected = defineModel<string[]>("selected", { default: () => [] });
-defineSlots<{
-    /** Actions for the ticked documents, shown in the header in place of the column titles. */
-    selection(): unknown;
-}>();
-
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { documentGroupName } = useGroupName();
@@ -21,45 +14,29 @@ const { entityName } = useEntityName();
 const NuxtLink = resolveComponent("NuxtLink");
 const { daysLeft, expiresSoon, retentionDays } = useDocumentRetention();
 
-/** The listed documents that can be ticked: those with a PDF to hand out. */
-const selectable = computed(() =>
-    props.documents.filter(isDownloadablePdf).map((document) => document.id)
-);
-
-/** Header box: ticked when every selectable row is, half when some are. */
-const allSelected = computed<boolean | "indeterminate">(() => {
-    const count = selectable.value.filter((id) => selected.value.includes(id)).length;
-    if (count === 0) {
-        return false;
-    }
-    return count === selectable.value.length ? true : "indeterminate";
-});
-
-function selectAll(value: boolean | "indeterminate"): void {
-    selected.value = value === true ? [...selectable.value] : [];
-}
-
-function select(id: string, value: boolean | "indeterminate"): void {
-    selected.value =
-        value === true
-            ? [...new Set([...selected.value, id])]
-            : selected.value.filter((entry) => entry !== id);
-}
-
 // Status is shown at every width, so the narrow layout needs a column for it
 // too: with only name and actions, the header's status label would sit over
 // the buttons. The output, the detection group and the count stay hidden
 // below `lg`.
 const rowGrid =
-    "grid grid-cols-[20px_minmax(0,1fr)_auto_124px] items-center gap-3 lg:grid-cols-[20px_minmax(0,1fr)_150px_minmax(0,110px)_minmax(0,150px)_90px_124px]";
+    "grid grid-cols-[minmax(0,1fr)_auto_124px] items-center gap-3 lg:grid-cols-[minmax(0,1fr)_150px_minmax(0,110px)_minmax(0,150px)_90px_124px]";
 
 /**
  * What the document is worked for: the original as a PDF, its marks
  * reviewed over it, or the text read out of it and reviewed as text.
  */
-function outputOf(document: StoredDocument): "pdf" | "text" {
+function outputOf(document: StoredDocument): "pdf" | "text" | "table" {
+    if (document.tableReview) {
+        return "table";
+    }
     return document.pdfReview || document.markedPdf ? "pdf" : "text";
 }
+
+const OUTPUTS = {
+    pdf: { icon: "i-lucide-file", key: "documents.table.outputPdf" },
+    text: { icon: "i-lucide-align-left", key: "documents.table.outputText" },
+    table: { icon: "i-lucide-sheet", key: "documents.table.outputTable" }
+} as const;
 
 /** Documents still on their way through the API cannot be sent again. */
 function isBusy(document: StoredDocument): boolean {
@@ -96,34 +73,16 @@ function downloadMarked(document: StoredDocument): void {
         class="flex min-h-0 flex-col overflow-hidden ring ring-default"
         :ui="{ body: 'min-h-0 flex-1 p-0 sm:p-0 overflow-y-auto' }"
     >
-        <!-- Fixed height: the column titles and the selection actions swap
-             without the list below moving. -->
         <div
             class="h-10 border-b border-default bg-muted px-5 text-meta font-medium uppercase tracking-wider text-dimmed"
             :class="rowGrid"
         >
-            <div class="flex">
-                <UCheckbox
-                    v-if="selectable.length > 0"
-                    :model-value="allSelected"
-                    :aria-label="t('documents.batch.selectAll')"
-                    @update:model-value="selectAll"
-                />
-            </div>
-            <div
-                v-if="selected.length > 0"
-                class="col-[2/-1] flex min-w-0 items-center gap-2 normal-case tracking-normal"
-            >
-                <slot name="selection" />
-            </div>
-            <template v-else>
-                <div>{{ t("documents.table.document") }}</div>
-                <div>{{ t("documents.table.status") }}</div>
-                <div class="hidden lg:block">{{ t("documents.table.output") }}</div>
-                <div class="hidden lg:block">{{ t("documents.table.group") }}</div>
-                <div class="hidden lg:block">{{ t("documents.table.detections") }}</div>
-                <div />
-            </template>
+            <div>{{ t("documents.table.document") }}</div>
+            <div>{{ t("documents.table.status") }}</div>
+            <div class="hidden lg:block">{{ t("documents.table.output") }}</div>
+            <div class="hidden lg:block">{{ t("documents.table.group") }}</div>
+            <div class="hidden lg:block">{{ t("documents.table.detections") }}</div>
+            <div />
         </div>
 
         <component
@@ -134,23 +93,13 @@ function downloadMarked(document: StoredDocument): void {
             class="border-b border-default px-5 py-3 text-sm transition-colors last:border-b-0 hover:bg-muted"
             :class="rowGrid"
         >
-            <div class="flex">
-                <!-- The row is a link: the click on the box must not open it. -->
-                <UCheckbox
-                    v-if="isDownloadablePdf(document)"
-                    :model-value="selected.includes(document.id)"
-                    :aria-label="t('documents.batch.select', { name: document.name })"
-                    @click.stop.prevent
-                    @update:model-value="(value) => select(document.id, value)"
-                />
-            </div>
 
             <div class="flex min-w-0 items-center gap-3">
                 <span
                     class="grid size-7.5 flex-none place-items-center rounded-lg bg-(--ui-primary-soft) text-(--ui-primary-strong)"
                 >
                     <UIcon
-                        :name="isMarked(document) ? 'i-lucide-file-check' : 'i-lucide-file-text'"
+                        :name="isMarked(document) ? 'i-lucide-file-check' : document.tableReview ? 'i-lucide-sheet' : 'i-lucide-file-text'"
                         class="size-4"
                     />
                 </span>
@@ -185,15 +134,10 @@ function downloadMarked(document: StoredDocument): void {
 
             <div
                 class="hidden items-center gap-1.5 text-muted lg:flex"
-                :title="t(`documents.table.output${outputOf(document) === 'pdf' ? 'Pdf' : 'Text'}`)"
+                :title="t(OUTPUTS[outputOf(document)].key)"
             >
-                <UIcon
-                    :name="outputOf(document) === 'pdf' ? 'i-lucide-file' : 'i-lucide-align-left'"
-                    class="size-4 flex-none"
-                />
-                <span class="truncate">
-                    {{ t(`documents.table.output${outputOf(document) === "pdf" ? "Pdf" : "Text"}`) }}
-                </span>
+                <UIcon :name="OUTPUTS[outputOf(document)].icon" class="size-4 flex-none" />
+                <span class="truncate">{{ t(OUTPUTS[outputOf(document)].key) }}</span>
             </div>
 
             <div

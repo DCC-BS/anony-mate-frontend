@@ -11,6 +11,12 @@ const route = useRoute();
 
 const documentId = computed(() => String(route.params.id));
 
+// The undo history is the app's, not the document's: stepping on to the next
+// document would leave the last one's edits to undo from a page that does not
+// show them. The page is drawn anew for each document, so it starts empty here.
+const { clearHistory } = useCommandHistory();
+onMounted(clearHistory);
+
 const {
     storedDocument,
     isLoading,
@@ -149,13 +155,18 @@ function selectFromDocument(id: string | undefined): void {
 </script>
 
 <template>
-    <div v-if="storedDocument" class="flex h-full min-h-0 flex-col gap-3 px-4 py-3">
+    <!-- A table has a review of its own: its columns are picked first, and
+         what was found is shown cell by cell. -->
+    <TableReview v-if="storedDocument?.tableReview" :document-id="documentId" />
+
+    <div v-else-if="storedDocument" class="flex h-full min-h-0 flex-col gap-3 px-4 py-3">
         <!-- A PDF whose marks are reviewed over the original: one view of the
              file with the marks on it, no text to show or preview. -->
         <ReviewPdfHeader
             v-if="isPdfReview"
             v-model:tool="tool"
             v-model:marker-label="markerLabel"
+            :document-id="documentId"
             :name="storedDocument.name"
             :labels="availableLabels"
             :counts="counts"
@@ -170,6 +181,7 @@ function selectFromDocument(id: string | undefined): void {
             v-model:tool="tool"
             v-model:marker-label="markerLabel"
             :labels="availableLabels"
+            :document-id="documentId"
             :name="storedDocument.name"
             :counts="counts"
             @open-wizard="wizardOpen = true"
