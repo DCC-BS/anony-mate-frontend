@@ -39,6 +39,7 @@
         "dexie": "^4.4.5",
         "nuxt": "^4.6.4",
         "pino": "^10.2.0",
+        "rehype-sanitize": "^6.0.0",
         "tailwindcss": "^4.1.18",
         "uuid": "^14.0.2",
         "varlock": "^1.17.1",

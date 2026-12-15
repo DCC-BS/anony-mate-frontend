@@ -148,6 +148,7 @@ useEventListener(scroller, "click", (event: MouseEvent) => {
                 <MDC
                     v-else
                     :value="previewPage(page)"
+                    :parser-options="PREVIEW_PARSER"
                     class="prose prose-sm max-w-none"
                 />
             </ReviewDocumentSheet>
