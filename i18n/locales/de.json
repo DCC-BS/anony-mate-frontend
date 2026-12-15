@@ -376,17 +376,21 @@
             "title": "Was gesucht wird",
             "description": "Wählen Sie, welche Arten von Personendaten gesucht werden: «Vollständig» sucht alle Kategorien und ist vorausgewählt, «Einfach» nur Personen, Orte, Postleitzahlen, Organisationen, Daten und Telefonnummern. Eigene Zusammenstellungen legen Sie unter «Such-Schema» an."
         },
+        "output": {
+            "title": "Ausgabe: zwei Wege",
+            "description": "AnonyMate bearbeitet ein Dokument auf zwei Wegen. Bei **Text prüfen** liest AnonyMate den Text aus und anonymisiert ihn, Sie erhalten einen neuen Text. Bei **PDF prüfen** markiert AnonyMate die Funde direkt auf dem PDF, Sie erhalten das markierte PDF."
+        },
         "outputText": {
             "title": "Ausgabe: Text prüfen",
             "description": "AnonyMate liest den Text aus dem Dokument (PDF, Word, …) und markiert die Personendaten darin. Sie prüfen jede Fundstelle hier in AnonyMate, entscheiden, was ersetzt wird, und exportieren den anonymisierten Text als Word, Text oder Markdown. Das Ergebnis ist ein neuer Text: Layout, Bilder und Formatierung des Originals bleiben dabei nicht erhalten."
         },
         "outputPdfReview": {
             "title": "Ausgabe: PDF prüfen",
-            "description": "Wichtig: Bei PDF-Dateien bleiben Layout, Bilder und Scans erhalten! AnonyMate erstellt Markierungen auf jeder Fundstelle, auch auf Text in Bildern und Plänen. Sie prüfen die Markierungen und können diese korrigieren oder ergänzen, bevor Sie dann das PDF mit den Markierungen exportieren. Anschliessend müssen Sie die Schwärzung selbst in einem Programm wie Kofax Power PDF oder Adobe Acrobat vornehmen. Erst dann ist der Inhalt entfernt."
+            "description": "Markierte PDFs behalten **Layout, Bilder und Scans**. AnonyMate markiert die Funde direkt im PDF. Die Schwärzung selbst wenden Sie danach in **Kofax Power PDF oder Adobe Acrobat** an. **Wichtig: Erst dann ist der Inhalt wirklich entfernt.**"
         },
         "tables": {
             "title": "Tabellen anonymisieren",
-            "description": "Für Tabellen gilt die Wahl der Ausgabe nicht, sie werden spaltenweise bearbeitet. Beim ersten Öffnen wählen Sie die Spalten aus, die anonymisiert werden. Eine Freitext-Spalte durchsucht AnonyMate Zelle für Zelle nach allen Kategorien der gewählten Gruppe. Enthält eine Spalte durchgehend eine Kategorie, etwa Nachnamen, wird jede ihrer Zellen ersetzt; die Zellen einer Zeile erhalten dabei dieselbe Nummer (Person-1, Person-2 …). Danach prüfen Sie die Funde in der Tabelle und exportieren sie im ursprünglichen Format oder als CSV."
+            "description": "Tabellen (CSV, Excel, Parquet) anonymisiert AnonyMate **spaltenweise**, die Wahl der Ausgabe gilt für sie nicht. In einer **Freitext-Spalte** sucht AnonyMate in jeder Zelle nach Personendaten. Ganze Spalten, etwa mit Nachnamen, ersetzt AnonyMate **vollständig**. Den Export erhalten Sie im ursprünglichen Format oder als CSV. **Hinweis: Für komplexe, unstrukturierte Excel-Dateien eignet sich das nicht.**"
         },
         "start": {
             "title": "Starten",

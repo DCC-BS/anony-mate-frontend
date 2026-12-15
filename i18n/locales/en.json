@@ -376,17 +376,21 @@
             "title": "What is searched for",
             "description": "Choose which kinds of personal data are searched for: \"Full\" looks for every category and is preselected, \"Basic\" only for people, places, postcodes, organisations, dates and phone numbers. Create your own selections under \"Search schema\"."
         },
+        "output": {
+            "title": "Output: two ways",
+            "description": "AnonyMate processes a document in one of two ways. With **Review text**, AnonyMate extracts the text and anonymises it, and you get a new text. With **Review PDF**, AnonyMate marks the findings directly on the PDF, and you get the marked PDF."
+        },
         "outputText": {
             "title": "Output: review text",
             "description": "AnonyMate extracts the text from the document (PDF, Word, …) and marks the personal data in it. You review every finding here in AnonyMate, decide what is replaced, and export the anonymised text as Word, text or Markdown. The result is new text: the original's layout, images and formatting are not kept."
         },
         "outputPdfReview": {
             "title": "Output: review the PDF",
-            "description": "Important: for PDF files the layout, images and scans are kept! AnonyMate places a mark on every finding, including text in images and plans. You review the marks and can correct or add to them before you export the PDF with the marks. Afterwards you must apply the redaction yourself in a program such as Kofax Power PDF or Adobe Acrobat. Only then is the content removed."
+            "description": "Marked PDFs keep their **layout, images and scans**. AnonyMate marks the findings directly in the PDF. You then apply the redaction itself in **Kofax Power PDF or Adobe Acrobat**. **Important: only then is the content really removed.**"
         },
         "tables": {
             "title": "Anonymising tables",
-            "description": "The output choice does not apply to tables, which are worked column by column. When you first open one, you pick the columns to anonymise. A free-text column is searched cell by cell for every category of the chosen group. When a column holds one category throughout, such as surnames, each of its cells is replaced, and the cells of one row share a number (Person-1, Person-2 …). Then you review the findings in the table and export it in its own format or as CSV."
+            "description": "AnonyMate anonymises tables (CSV, Excel, Parquet) **column by column**; the output choice does not apply to them. In a **free text column**, AnonyMate searches every cell for personal data. Whole columns, such as surnames, AnonyMate replaces **completely**. You export in the original format or as CSV. **Note: this is not meant for complex, unstructured Excel files.**"
         },
         "start": {
             "title": "Start",

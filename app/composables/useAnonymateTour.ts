@@ -90,6 +90,11 @@ export function useAnonymateTour(): AnonymateTour {
         await waitForElement(selector);
     }
 
+    /** The popover shows HTML; a tour text marks bold words with `**`. */
+    function strong(text: string): string {
+        return text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
     /**
      * Builds a step whose popover texts come from `onboarding.<key>.title` and
      * `onboarding.<key>.description`, unless the options bring their own.
@@ -105,7 +110,8 @@ export function useAnonymateTour(): AnonymateTour {
             popover: {
                 title: title ?? (() => t(`onboarding.${key}.title`)),
                 description:
-                    description ?? (() => t(`onboarding.${key}.description`)),
+                    description ??
+                    (() => strong(t(`onboarding.${key}.description`))),
                 side,
                 align,
             },
@@ -166,6 +172,11 @@ export function useAnonymateTour(): AnonymateTour {
             }),
             step("group", {
                 element: "#group-select",
+                side: "left",
+                align: "start",
+            }),
+            step("output", {
+                element: "#output-select",
                 side: "left",
                 align: "start",
             }),
